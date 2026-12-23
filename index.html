@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4WYS3RNNHfCmir1VldYDnVcz4ESAFus7EmQ+9QBdi9U='; style-src 'sha256-yJc7p4aN+G2p6WQnMAPp4g8NXrEhY/c4vtF5Zsa19/s='; connect-src 'self' https://www.okx.com https://openapi.okx.com; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f4f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
+<meta name="apple-mobile-web-app-title" content="定投看板">
+<meta name="data" content="../weekly-board-data/snapshot.json">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AQMAAAAHA5RxAAAABlBMVEUxQLT///+gHMpRAAAAOUlEQVR42u3SMQ4AEBREQe5/KUdS6r4oFaIkzJSv3GxKAM/LMZQPekzq8X7pbm3xE13XdV2/uAMbHexM+xUoRP5lAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AQMAAAAHA5RxAAAABlBMVEUxQLT///+gHMpRAAAAOUlEQVR42u3SMQ4AEBREQe5/KUdS6r4oFaIkzJSv3GxKAM/LMZQPekzq8X7pbm3xE13XdV2/uAMbHexM+xUoRP5lAAAAAElFTkSuQmCC">
+<title>定投看板</title>
+<style>
+/* Every block is a T-account: left of the stem what was paid, right of it what it is worth now. The ruled line itself
+   carries the difference: a bar grows from the stem to the right (above cost) or to the left (below cost).
+   Two inks: carbon blue for value and for things to press, pencil grey for cost. No red or green anywhere. */
+:root {
+  --paper: #f3f4f9; --sheet: #ffffff; --ink: #191d31; --faint: #545a72; --line: #a4a9c0; --hair: #d9dce8;
+  --carbon: #3140b4; --on-carbon: #ffffff; --pencil: #7a8098; --note: #fbedc8; --on-note: #573c00;
+  --gutter: 1.25rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #000000; --sheet: #13151e; --ink: #e7e9f3; --faint: #a3a9c0; --line: #596079; --hair: #262a39;
+    --carbon: #9aa6ff; --on-carbon: #0a0d22; --pencil: #8b91a9; --note: #2c230c; --on-note: #f2d795;
+  }
+}
+@media (prefers-contrast: more) { :root { --faint: var(--ink); --line: var(--ink); --hair: var(--faint); } }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { font-size: 106%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@supports (-webkit-touch-callout: none) { html { font: -apple-system-body; } }   /* iPhone: the text size chosen in iOS */
+body {
+  background: var(--paper); color: var(--ink); line-height: 1.5; font-variant-numeric: tabular-nums;
+  font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+  padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--gutter), env(safe-area-inset-left));
+}
+.page { max-width: 34rem; margin-inline: auto; container: page / inline-size; }
+h1, h2, h3 { font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.quiet { color: var(--faint); font-size: .875rem; text-wrap: balance; }
+.voice { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+button { font: inherit; font-weight: 600; min-height: 2.75rem; min-width: 2.75rem; padding: .25rem .75rem; border: 0; border-radius: 0;
+  background: none; color: var(--carbon); cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid var(--carbon); outline-offset: 2px; }
+#board:focus { outline: none; }
+
+.masthead { display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; min-height: 3.5rem; white-space: nowrap; }
+.masthead h1 { margin-right: auto; }
+.masthead button { margin-right: -.75rem; }
+.tag { font-size: .8rem; color: var(--faint); border: 1px solid var(--line); padding: 0 .4rem; }
+
+/* ---------- the locked page: the password line is the T, "show" and "open" hang on both sides of the stem */
+#gate { padding-top: 14vh; padding-top: 14svh; }
+#gate label { display: block; font-size: 1.4rem; font-weight: 600; margin-top: .25rem; }
+#gate input { display: block; width: 100%; height: 3.5rem; padding: 0; border: 0; border-bottom: 2px solid var(--pencil); border-radius: 0;
+  background: none; color: var(--ink); font: inherit; font-size: 1.25rem; -webkit-appearance: none; appearance: none; }
+#gate input:focus { outline: none; border-color: var(--carbon); }
+#gate .keys { display: grid; grid-template-columns: 1fr 1fr; }
+#gate .keys button { min-height: 3.5rem; }
+#open { background: var(--carbon); color: var(--on-carbon); }
+#peek { text-align: left; padding-left: 0; }
+#problem { min-height: 3rem; padding-top: 1rem; font-weight: 600; }
+#gate .promise { padding-top: 2rem; }
+
+/* ---------- the T-account */
+.t { container-type: inline-size; padding-top: 1.75rem; }
+section.t { padding-top: 2.5rem; }
+.t header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; padding-bottom: .4rem; }
+.t .figure { font-weight: 600; margin-left: auto; }
+.t .figure span { font-weight: 400; font-size: .875rem; color: var(--faint); }
+.rule { position: relative; height: 1px; background: var(--line); }
+.bar { position: absolute; top: -2px; height: 5px; background: var(--carbon); }
+.sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); font-size: .875rem; }
+.sides dl { padding: .4rem .75rem 0 0; }
+.sides dl + dl { padding: .4rem 0 0 .75rem; border-left: 1px solid var(--line); }
+.sides div { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .5rem; padding: .1rem 0; }
+.sides dt { color: var(--faint); }
+.sides dd { margin-left: auto; }
+section.sum { padding-top: .5rem; }
+.sum .big { font-size: 2.5rem; font-size: min(3.25rem, calc((100cqi - 3.75rem) / (var(--n, 9) * .59))); font-weight: 500; line-height: 1.15;
+  letter-spacing: -.02em; font-variant-numeric: normal; white-space: nowrap; }
+.sum .big small { font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--faint); }
+.sum .none { font-size: 1.5rem; font-weight: 500; }
+.sum header { display: block; padding-bottom: .75rem; }
+.sum .sides { font-size: 1rem; }
+
+.times { display: grid; grid-template-columns: auto 1fr auto; column-gap: 1rem; padding-top: 1rem; font-size: .875rem; color: var(--faint); white-space: nowrap; }
+.times div { display: contents; }
+.times .end { text-align: right; }
+.times button { margin: -.75rem -.75rem -.75rem 0; }
+.times .aside { grid-column: 2 / -1; white-space: normal; }
+
+.note { background: var(--note); color: var(--on-note); padding: .85rem 1rem; margin: .5rem 0 .75rem; display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; }
+.note svg { width: 1.4rem; height: 1.4rem; margin-top: .05rem; }
+.note strong { display: block; font-weight: 600; }
+.note p { font-size: .95rem; }
+
+h2 { font-size: 1.15rem; }
+section > h2 { padding-top: 2.5rem; }
+section > h2 + .quiet { padding-top: .15rem; }
+.settled { padding-top: 1.25rem; }
+
+/* ---------- this week's orders: the line under each one fills up as it is bought */
+.orders { list-style: none; padding: .75rem 0 0; }
+.orders li { padding-top: .75rem; }
+.orders p { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; padding-bottom: .35rem; }
+.orders strong { font-weight: 600; min-width: 3.75rem; }
+.orders .amount { margin-left: auto; }
+.orders .rule { background: var(--hair); }
+.orders .why { padding-top: .35rem; }
+
+/* ---------- cost and value over the weeks */
+.legend { display: grid; grid-template-columns: 1fr 1fr auto; column-gap: 1rem; padding-top: .85rem; }
+.legend dt { color: var(--faint); font-size: .875rem; }
+.legend dd { font-weight: 600; }
+.legend svg { width: 1.25rem; height: .75rem; margin-right: .4rem; vertical-align: -.05rem; }
+.legend div:last-child { text-align: right; }
+.plot { position: relative; margin-top: .5rem; }
+.plot svg { display: block; width: 100%; touch-action: pan-y; }
+.plot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.plot:focus-within { outline: 3px solid var(--carbon); outline-offset: 2px; }
+.grid { stroke: var(--hair); stroke-width: 1; }
+.tick { fill: var(--faint); font-size: .75rem; }
+.cost { stroke: var(--pencil); fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.value { stroke: var(--carbon); fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.dot { stroke: var(--paper); stroke-width: 2; }
+.dot.on-cost { fill: var(--pencil); }
+.dot.on-value { fill: var(--carbon); }
+.cross { stroke: var(--line); stroke-width: 1; }
+details summary { min-height: 2.75rem; display: flex; align-items: center; color: var(--carbon); font-weight: 600; font-size: .95rem; cursor: pointer; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "+"; content: "+" / ""; width: 1.25rem; font-weight: 400; font-size: 1.25rem; }
+details[open] summary::before { content: "−"; content: "−" / ""; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .875rem; white-space: nowrap; }
+th, td { text-align: right; padding: .35rem 0 .35rem .75rem; font-weight: 400; border-top: 1px solid var(--hair); }
+thead th { color: var(--faint); border-top: 0; }
+th:first-child { text-align: left; padding-left: 0; }
+
+/* ---------- below the tear line: not part of the account above */
+.apart { background: var(--sheet); border-top: 2px dashed var(--line); margin: 3.5rem calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 2rem; }
+.apart h2 { padding-top: 1.75rem; }
+.apart ul { list-style: none; padding: .75rem 0 .5rem; }
+.apart li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; padding: .6rem 0; border-top: 1px solid var(--hair); }
+.apart li:first-child { border-top: 0; }
+.apart strong { font-weight: 600; min-width: 3.75rem; }
+.apart li span:last-child { margin-left: auto; }
+
+/* ---------- large text (iOS setting): labels move above the numbers, then the two sides of the T below each other */
+@container page (max-width: 17rem) {
+  .sides div { display: block; }
+  .sides dd { text-align: right; }
+}
+@container page (max-width: 18rem) {
+  .times { display: block; white-space: normal; }
+  .times div { display: flex; flex-wrap: wrap; column-gap: .75rem; }
+  .times .end { margin-left: auto; }
+  .times .aside { flex-basis: 100%; }
+  .legend { grid-template-columns: 1fr; }
+  .legend dd { font-size: min(1em, 12cqi); }
+  .legend div, .legend div:last-child { display: flex; justify-content: space-between; flex-wrap: wrap; text-align: left; }
+}
+@container page (max-width: 12rem) {
+  .sides { grid-template-columns: minmax(0, 1fr); }
+  .sides div { display: flex; }
+  .sides dd, .t .figure, .orders .amount, .apart li { font-size: min(1em, 12cqi); }      /* a number cannot wrap: 13 characters must fit */
+  .sides dl, .sides dl + dl { padding: .4rem 0 0; border: 0; }
+  .sum .big { font-size: calc(100cqi / (var(--n, 9) * .59)); }
+  .sum .big small { display: block; }
+  .note { display: block; }
+}
+@media (min-width: 60rem) {
+  body.is-open .page { max-width: 66rem; }
+  #board { display: grid; grid-template-columns: 5fr 6fr; column-gap: 5rem; align-items: start; padding-bottom: 4rem; }
+  #board > .note { grid-column: 1 / -1; }
+  .coins h2 { padding-top: .5rem; }
+  .apart { margin-inline: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .t .bar { animation: draw .45s cubic-bezier(.2, .7, .2, 1); }
+  .bar.right { transform-origin: left; }
+  .bar.left { transform-origin: right; }
+  @keyframes draw { from { transform: scaleX(0); } }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="masthead"><h1>定投看板</h1><span class="tag" id="demo" hidden>示範資料</span><button type="button" id="lock" hidden>鎖定</button></div>
+  <noscript><p>解密是在這支手機上進行的，所以要先允許這個頁面執行 JavaScript。</p></noscript>
+  <main>
+    <form id="gate" hidden>
+      <p id="about" class="quiet">正在讀取資料檔</p>
+      <label for="pw">看板密碼</label>
+      <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200" aria-describedby="problem">
+      <div class="keys"><button type="button" id="peek" aria-pressed="false">顯示密碼</button><button type="submit" id="open">解鎖</button></div>
+      <p id="problem" role="alert"></p>
+      <p class="quiet promise">只在手機上解密。密碼不會送出，也不會存下來。</p>
+    </form>
+    <div id="board" tabindex="-1" aria-label="看板內容" hidden></div>
+  </main>
+  <p id="status" class="voice" role="status"></p>
+</div>
+<svg id="sample" width="0" height="0" hidden aria-hidden="true"></svg>
+<script>
+(() => {
+"use strict";
+
+/* [open] Opens the file written by autopilot/snapshot.py. The tests run this block in Node against that module. */
+const FILE_VERSION = 1, MIN_ITER = 600000, MAX_ITER = 10000000;
+const TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/;
+
+const fromBase64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const utf8 = s => new TextEncoder().encode(s);
+const tidyPassword = p => p.trim().split(/\s+/).join(" ");
+
+/** What is wrong with the public part of the file, in words, or "" when it can be opened. */
+function fileProblem(f) {
+  if (!f || typeof f !== "object" || !Number.isSafeInteger(f.v)) return "資料檔的格式不對，可能沒有上傳完整。";
+  if (f.v !== FILE_VERSION) return `資料檔是第 ${f.v} 版，這個頁面只看得懂第 ${FILE_VERSION} 版。請重新上傳頁面。`;
+  const ok = Number.isSafeInteger(f.iter) && f.iter >= MIN_ITER && f.iter <= MAX_ITER && TIME.test(f.generated_at)
+    && (f.last_full_sync === null || TIME.test(f.last_full_sync)) && [f.salt, f.iv, f.ct].every(x => typeof x === "string");
+  return ok ? "" : "資料檔的格式不對，可能沒有上傳完整。";
+}
+
+/** Throws when the password is wrong or when anything in the file was changed. */
+async function decryptSnapshot(f, password) {
+  const secret = await crypto.subtle.importKey("raw", utf8(tidyPassword(password)), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: fromBase64(f.salt), iterations: f.iter },
+    secret, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const publicPart = utf8(JSON.stringify(["dca-snapshot", f.v, f.iter, f.generated_at, f.last_full_sync]));
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(f.iv), additionalData: publicPart, tagLength: 128 },
+    key, fromBase64(f.ct));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+/* [/open] */
+
+/* [figures] Numbers and dates, written the way `./dca holdings` writes them. The tests compare both. */
+const digits = n => new Intl.NumberFormat("en-US", { minimumFractionDigits: n, maximumFractionDigits: n });
+const F1 = digits(1), F2 = digits(2), F4 = digits(4), F7 = digits(7);
+const NONE = "—";
+/** Never "−0.00": what rounds to zero has no sign. */
+function written(x, f, plus) {
+  if (x === null) return NONE;
+  const s = f.format(Math.abs(x));
+  return (/[1-9]/.test(s) ? (x < 0 ? "−" : plus) : "") + s;
+}
+const money = x => written(x, F2, "");
+const change = x => written(x, F2, "+");
+const percent = x => x === null ? NONE : written(x * 100, F1, "+") + "%";
+const price = x => x === null ? NONE : (x >= 1 ? F2 : x >= 0.01 ? F4 : F7).format(x);
+/** Quantities are cut, not rounded, to 8 places: never more than there is. Works on the text, so no digit is lost. */
+function quantity(s) {
+  const [whole, part = ""] = s.split(".");
+  const tail = part.slice(0, 8).replace(/0+$/, "");
+  return whole.replace(/\B(?=(\d{3})+$)/g, ",") + (tail ? "." + tail : "");
+}
+
+const pad = n => String(n).padStart(2, "0");
+const DAY = 864e5;
+/** Taipei has no summer time: UTC+8 all year. */
+function clock(ms) {
+  const d = new Date(ms + 8 * 36e5);
+  return `${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())}（${"日一二三四五六"[d.getUTCDay()]}）${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+}
+function ago(ms) {
+  const m = Math.floor(ms / 6e4);
+  return m < 1 ? "剛剛" : m < 60 ? `${m} 分鐘前` : m < 48 * 60 ? `${Math.floor(m / 60)} 小時前` : `${Math.floor(m / 1440)} 天前`;
+}
+/** The Monday (UTC) a week is named after, as in the ledger. */
+function weekOf(ms) {
+  const d = new Date(ms);
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - (d.getUTCDay() + 6) % 7)).toISOString().slice(0, 10);
+}
+const shortDay = day => `${Number(day.slice(5, 7))}/${Number(day.slice(8, 10))}`;
+
+/** Values with the newest prices we have. live: { pair: { price, at } }. Same rules as holdings.view(). */
+function valuation(snap, live) {
+  const rows = snap.positions.map(p => {
+    const now = p.pair && live[p.pair];
+    const cost = Number(p.cost), px = now ? now.price : p.price === null ? null : Number(p.price);
+    const value = px === null ? null : Number(p.qty) * px;
+    return { ...p, live: Boolean(now), cost, px, value, gain: value === null ? null : value - cost,
+      rate: value === null || !cost ? null : value / cost - 1 };
+  });
+  const known = rows.filter(r => r.value !== null), add = (list, k) => list.reduce((a, r) => a + r[k], 0);
+  const value = known.length ? add(known, "value") : null, base = add(known, "cost");
+  return { rows, cost: add(rows, "cost"), value, gain: value === null ? null : value - base,
+    rate: value === null || !base ? null : value / base - 1, unpriced: rows.filter(r => r.value === null).map(r => r.name) };
+}
+
+const STALE_DAYS = 8;
+/** Why the numbers may be out of date: [headline, what to do], or null. A new file can still rest on an old sync. */
+function staleness(snap, now) {
+  if (Date.parse(snap.generated_at) > now + 36e5)
+    return ["時間對不起來", `這份資料寫著 ${clock(Date.parse(snap.generated_at))} 產生，比手機現在的時間還晚。請檢查 Mac 和手機的時鐘。`];
+  if (snap.last_full_sync === null)
+    return ["還沒有完整同步過", "沒有任何一次和 OKX 完整同步成功的紀錄，下面的數字可能不完整。"];
+  const age = now - Date.parse(snap.last_full_sync);
+  if (age <= STALE_DAYS * DAY) return null;
+  return [`已經 ${Math.floor(age / DAY)} 天沒有同步`,
+    `最後一次和 OKX 完整同步是 ${clock(Date.parse(snap.last_full_sync))}，之後的成交和餘額都不在這裡。請讓 Mac 連上手機熱點，等它跑完再打開一次。`];
+}
+
+/** Round numbers for the axis, about n of them inside lo..hi. */
+function ticks(lo, hi, n) {
+  const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw * 0.999);
+  const out = [];
+  for (let k = Math.ceil(lo / step); k * step <= hi; k++) out.push(k * step);
+  return out;
+}
+/** The end of the common scale for all bars: a round percentage, never below 10 %. */
+const reach = rates => [0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5, 10].find(s => s >= Math.max(0, ...rates.map(Math.abs))) ?? Math.max(...rates.map(Math.abs));
+/* [/figures] */
+
+/* ---------------------------------------------------------------- drawing: only nodes and text, never markup */
+const $ = id => document.getElementById(id);
+const SVG = $("sample").namespaceURI;
+function put(node, attrs, kids) {
+  for (const [k, v] of Object.entries(attrs)) if (v !== null && v !== false) node.setAttribute(k, v === true ? "" : v);
+  node.append(...kids.filter(k => k !== null));
+  return node;
+}
+const el = (tag, attrs = {}, ...kids) => put(document.createElement(tag), attrs, kids);
+const draw = (tag, attrs = {}, ...kids) => put(document.createElementNS(SVG, tag), attrs, kids);
+
+/** The ruled line. from: "stem" (difference to cost, -1..1) or "start" (progress, 0..1). */
+function rule(from, part) {
+  const line = el("div", { class: "rule", "aria-hidden": "true" });
+  if (part) {
+    const bar = el("i", { class: `bar ${part < 0 ? "left" : "right"}` });
+    const width = `${Math.min(1, Math.abs(part)) * (from === "stem" ? 50 : 100)}%`;
+    bar.style.width = width;
+    if (from === "stem") bar.style[part < 0 ? "right" : "left"] = "50%";
+    line.append(bar);
+  }
+  return line;
+}
+/** Both sides of the stem, each a list of [label, text]. */
+const sides = (...both) => el("div", { class: "sides" },
+  ...both.map(side => el("dl", {}, ...side.map(([label, text]) => el("div", {}, el("dt", {}, label), el("dd", {}, text))))));
+const account = (tag, heading, label, figure, line, left, right) =>
+  el(tag, { class: "t" }, el("header", {}, heading, el("p", { class: "figure" }, el("span", {}, label), ` ${figure}`)), line, sides(left, right));
+const gainWord = x => x === null ? "損益" : Math.abs(x) < 0.005 ? "持平" : x > 0 ? "獲利" : "虧損";
+
+function totalBlock(v, scale) {
+  const text = money(v.value);
+  const big = v.value === null ? el("p", { class: "none" }, v.rows.length ? "沒有價格，算不出來" : "還沒有持倉")
+    : el("p", { class: "big" }, text, " ", el("small", {}, "USDT"));
+  big.style.setProperty("--n", Math.max(8, text.length));
+  const box = el("section", { class: "t sum", "aria-labelledby": "total" },
+    el("header", {}, el("h2", { id: "total" }, "定投市值"), big), rule("stem", v.rate === null ? 0 : v.rate / scale),
+    sides([["成本", money(v.cost)]], [[gainWord(v.gain), change(v.gain)], ["報酬率", percent(v.rate)]]));
+  if (v.unpriced.length && v.value !== null) box.append(el("p", { class: "quiet" }, `${v.unpriced.join("、")} 沒有價格，市值和損益不含它。`));
+  return box;
+}
+
+function positionsBlock(v, scale, realized) {
+  const box = el("section", { "aria-labelledby": "coins" }, el("h2", { id: "coins" }, "各標的"));
+  if (!v.rows.length) {
+    box.append(el("p", { class: "quiet" }, "帳本裡還沒有成交紀錄。"));
+    return box;
+  }
+  box.append(el("p", { class: "quiet" }, "橫條從成本畫起，往右是賺、往左是賠。"));
+  for (const r of v.rows)
+    box.append(account("article", el("h3", {}, r.name), "市值", money(r.value), rule("stem", r.rate === null ? 0 : r.rate / scale),
+      [["數量", quantity(r.qty)], ["均價", price(r.avg === null ? null : Number(r.avg))], ["成本", money(r.cost)]],
+      [[r.live ? "現價" : "上次價格", price(r.px)], [gainWord(r.gain), change(r.gain)], ["報酬率", percent(r.rate)]]));
+  const done = Number(realized);
+  if (/[1-9]/.test(F2.format(done)))
+    box.append(el("p", { class: "quiet settled" }, `已實現損益 ${change(done)} USDT，沒有算在上面。`));
+  return box;
+}
+
+function weekBlock(snap, now) {
+  const w = snap.week, id = w ? w.id : weekOf(Date.parse(snap.generated_at));
+  const name = id === weekOf(now) ? `本週（${shortDay(id)} 起）` : `${shortDay(id)} 那一週`;
+  if (!w || w.status !== "decided") {
+    const why = !w ? "這一週沒有自動定投的紀錄。" : w.status === "paused" ? "暫停中：這一週不下單，額度存進現金池。"
+      : w.status === "missed" ? "這一週程式沒有執行，額度存進現金池。" : "這一週沒有自動下單。";
+    return el("section", { "aria-labelledby": "week" }, el("h2", { id: "week" }, name), el("p", { class: "quiet" }, why));
+  }
+  const sum = k => w.orders.reduce((a, o) => a + Number(o[k] || 0), 0);
+  const planned = sum("planned"), filled = sum("filled"), share = w.share === null ? null : Number(w.share);
+  const box = account("section", el("h2", { id: "week" }, name), "已買", money(filled),
+    rule("start", planned ? filled / planned : 0),
+    [["額度", money(w.contribution === null ? null : Number(w.contribution))], ["投入", share === null ? NONE : `${Math.round(share * 100)}%`],
+      ["計畫", money(planned)]],
+    [["估值", w.zone || NONE], ["趨勢", w.trend || NONE], ["檔位", w.tier || NONE]]);
+  box.append(el("ul", { class: "orders" }, ...w.orders.map(o => {
+    const part = o.done ? 1 : Number(o.planned) ? Number(o.filled || 0) / Number(o.planned) : 0;
+    return el("li", {}, el("p", {}, el("strong", {}, o.name), el("span", { class: "quiet" }, o.status),
+      el("span", { class: "amount" }, el("span", { class: "voice" }, "已買 "), money(Number(o.filled || 0)),
+        el("span", { class: "quiet" }, el("span", { "aria-hidden": "true" }, " / "), el("span", { class: "voice" }, "，計畫 "), money(Number(o.planned))))),
+      rule("start", part), o.note ? el("p", { class: "quiet why" }, o.note) : null);
+  })));
+  return box;
+}
+
+function cashBlock(snap) {
+  const reserve = Number(snap.reserve);
+  if (!snap.cash)
+    return el("section", { "aria-labelledby": "cash" }, el("h2", { id: "cash" }, "OKX 現金"),
+      el("p", { class: "quiet" }, `還沒有讀到 OKX 的餘額。現金池帳面 ${money(reserve)} USDT。`));
+  const cash = Number(snap.cash.usdt);
+  return account("section", el("h2", { id: "cash" }, "OKX 現金"), "USDT", money(cash), rule("start", 0),
+    [["現金池", money(reserve)]], [["其餘", money(cash - reserve)]]);
+}
+
+/** Cost against value, one point per week. Dragging (or the arrow keys) reads any week; the table below has them all. */
+function chartBlock(history) {
+  const box = el("section", { "aria-labelledby": "trend" }, el("h2", { id: "trend" }, "成本與市值"));
+  if (history.length < 2) {
+    box.append(el("p", { class: "quiet" }, history.length ? `從第二週開始畫線，目前只有 ${shortDay(history[0].week)} 這一週。` : "還沒有紀錄。"));
+    return box;
+  }
+  const pts = history.map(h => ({ week: h.week, at: Date.parse(h.week), cost: Number(h.cost), value: Number(h.value) }));
+  const last = pts.length - 1;
+  const key = cls => draw("svg", { viewBox: "0 0 20 12", "aria-hidden": "true" }, draw("line", { class: cls, x1: 2, x2: 18, y1: 6, y2: 6 }));
+  const value = el("dd"), cost = el("dd"), when = el("dt"), rate = el("dd");
+  box.append(el("p", { class: "quiet" }, "每週一點，是那週最後一次更新的數字。"),
+    el("dl", { class: "legend" }, el("div", {}, el("dt", {}, key("value"), "市值"), value), el("div", {}, el("dt", {}, key("cost"), "成本"), cost),
+      el("div", {}, when, rate)));
+  const slider = el("input", { type: "range", min: 0, max: last, value: last, "aria-label": "選一週看成本和市值" });
+  const svg = draw("svg", { "aria-hidden": "true" }), plot = el("div", { class: "plot" }, svg, slider);
+  box.append(plot);
+
+  let x, y, cross, dots, chosen = last;
+  function choose(i) {
+    chosen = i;
+    const p = pts[i], r = p.cost ? p.value / p.cost - 1 : null;
+    value.textContent = money(p.value);
+    cost.textContent = money(p.cost);
+    when.textContent = `${shortDay(p.week)} 那週`;
+    rate.textContent = percent(r);
+    slider.value = i;
+    slider.setAttribute("aria-valuetext", `${shortDay(p.week)} 那週，市值 ${money(p.value)}，成本 ${money(p.cost)}，${percent(r)}`);
+    if (!cross) return;
+    cross.setAttribute("x1", x(p.at));
+    cross.setAttribute("x2", x(p.at));
+    cross.toggleAttribute("hidden", i === last);
+    dots.forEach((d, k) => { d.setAttribute("cx", x(p.at)); d.setAttribute("cy", y(k ? p.value : p.cost)); });
+  }
+  function redraw() {
+    const W = plot.clientWidth;
+    if (!W) return;
+    const em = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const H = Math.round(Math.min(18 * em, Math.max(11 * em, W * 0.55))), top = em * 0.6, foot = em * 1.5, right = 7;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("height", H);
+    const all = pts.flatMap(p => [p.cost, p.value]), min = Math.min(...all), max = Math.max(...all);
+    const air = (max - min || max || 1) * 0.08, lo = Math.max(0, min - air), hi = max + air;
+    y = v => top + (H - top - foot) * (1 - (v - lo) / (hi - lo));
+    const marks = ticks(lo, hi, 4), whole = marks.every(Number.isInteger) ? digits(0) : F2;
+    const labels = marks.map(v => draw("text", { class: "tick", x: 0, y: y(v), dy: ".35em" }, whole.format(v)));
+    svg.replaceChildren(...labels);
+    let left = Math.max(...labels.map(t => t.getBBox().width)) + em * 0.5;
+    if (left > W * 0.4) { left = right; labels.forEach(t => t.remove()); }        // very large text: the figures above will do
+    x = t => left + (W - right - left) * (t - pts[0].at) / (pts[last].at - pts[0].at);
+    svg.prepend(...marks.map(v => draw("line", { class: "grid", x1: left, x2: W, y1: y(v), y2: y(v) })));
+    const path = k => pts.map((p, i) => `${i ? "L" : "M"}${x(p.at).toFixed(1)} ${y(p[k]).toFixed(1)}`).join("");
+    cross = draw("line", { class: "cross", y1: top, y2: H - foot });
+    dots = [draw("circle", { class: "dot on-cost", r: 5 }), draw("circle", { class: "dot on-value", r: 5 })];
+    svg.append(draw("path", { class: "cost", d: path("cost") }), draw("path", { class: "value", d: path("value") }), cross, ...dots);
+    const taken = [];
+    for (const [i, anchor] of [[last, "end"], [0, "start"], [Math.round(last / 2), "middle"]]) {
+      const t = draw("text", { class: "tick", x: x(pts[i].at), y: H - em * 0.25, "text-anchor": anchor }, shortDay(pts[i].week));
+      svg.append(t);
+      const { x: from, width } = t.getBBox(), to = from + width;
+      if (taken.some(([a, b]) => from < b + em && to > a - em)) t.remove(); else taken.push([from, to]);
+    }
+    choose(chosen);
+  }
+  const nearest = e => {
+    const px = e.clientX - svg.getBoundingClientRect().left;
+    return pts.reduce((best, p, i) => Math.abs(x(p.at) - px) < Math.abs(x(pts[best].at) - px) ? i : best, 0);
+  };
+  svg.addEventListener("pointerdown", e => choose(nearest(e)));
+  svg.addEventListener("pointermove", e => choose(nearest(e)));
+  for (const end of ["pointerup", "pointerleave", "pointercancel"]) svg.addEventListener(end, () => choose(last));
+  slider.addEventListener("input", () => choose(Number(slider.value)));
+  slider.addEventListener("blur", () => choose(last));
+  choose(last);
+  new ResizeObserver(() => requestAnimationFrame(redraw)).observe(plot);      // drawing inside the callback is a "loop" to Safari
+
+  const head = el("thead", {}, el("tr", {}, ...["週", "成本", "市值", "損益"].map(t => el("th", { scope: "col" }, t))));
+  const body = el("tbody", {}, ...pts.slice().reverse().map(p => el("tr", {}, el("th", { scope: "row" }, shortDay(p.week)),
+    el("td", {}, money(p.cost)), el("td", {}, money(p.value)), el("td", {}, change(p.value - p.cost)))));
+  box.append(el("details", {}, el("summary", {}, "看每一週的數字"),
+    el("div", { class: "scroll", role: "region", tabindex: 0, "aria-label": "每一週的數字" }, el("table", {}, head, body))));
+  return box;
+}
+
+function walletBlock(w, live, made) {
+  const box = el("section", { class: "apart" }, el("h2", {}, `${w.label} 錢包裡的舊有資產`),
+    el("p", { class: "quiet" }, "這些不追成本，也沒有算進上面的市值和損益。"));
+  if (!w.at) {
+    box.append(el("p", { class: "quiet" }, "還沒有讀過這個錢包的餘額。"));
+    return box;
+  }
+  const items = w.items.map(i => {
+    const now = i.pair && live[i.pair], px = now ? now.price : i.price === null ? null : Number(i.price);
+    return { ...i, live: Boolean(now), value: px === null ? null : Number(i.qty) * px };
+  });
+  box.append(el("ul", {}, ...items.map(i => el("li", {}, el("strong", {}, i.name), el("span", {}, quantity(i.qty)),
+    el("span", {}, i.value === null ? "沒有價格" : `約 ${money(i.value)}`)))));
+  const known = items.filter(i => i.value !== null), old = known.filter(i => !i.live).map(i => i.name);
+  if (known.length)
+    box.append(el("p", {}, `合計約 ${money(known.reduce((a, i) => a + i.value, 0))} USDT`));
+  box.append(el("p", { class: "quiet" }, `餘額讀取時間 ${clock(Date.parse(w.at))}。${old.length ? `${old.join("、")} 用資料產生時的價格（${clock(made)}）。` : ""}`));
+  return box;
+}
+
+/* ---------------------------------------------------------------- prices: public tickers, no account, nothing about you */
+const HOSTS = ["https://openapi.okx.com", "https://www.okx.com"];
+async function ticker(pair) {
+  if (!/^[A-Z0-9]{2,15}-USDT$/.test(pair)) return null;
+  for (const host of HOSTS) {
+    const slow = new AbortController(), timer = setTimeout(() => slow.abort(), 6000);
+    try {
+      const r = await fetch(`${host}/api/v5/market/ticker?instId=${pair}`, { cache: "no-store", credentials: "omit", signal: slow.signal });
+      const t = (await r.json()).data[0], px = Number(t.last), at = Number(t.ts);
+      if (t.instId === pair && px > 0 && Number.isFinite(px) && at > 0) return { price: px, at };
+    } catch { /* the other host, then the price in the snapshot */ }
+    finally { clearTimeout(timer); }
+  }
+  return null;
+}
+
+/* ---------------------------------------------------------------- open, lock */
+const AWAY = 5 * 60 * 1000;
+let file = null, session = 0, awaySince = Infinity, awayTimer = 0;
+class Tell extends Error {}
+
+async function readFile() {
+  let r;
+  try { r = await fetch(document.querySelector("meta[name=data]").content, { cache: "no-store", credentials: "omit" }); }
+  catch { throw new Tell("讀不到資料檔。請確認手機有網路，再按一次解鎖。"); }
+  if (r.status === 404) throw new Tell("網站上還沒有資料檔。Mac 第一次上傳之後，這裡才打得開。");
+  if (!r.ok) throw new Tell(`網站暫時讀不到資料檔（${r.status}），請稍後再試。`);
+  const f = await r.json().catch(() => null), problem = fileProblem(f);
+  if (problem) throw new Tell(problem);
+  return f;
+}
+
+/** Before the password only the public time is shown. It is checked together with the content when the file is opened. */
+async function lookOutside() {
+  try {
+    file = await readFile();
+    const made = Date.parse(file.generated_at);
+    $("about").textContent = `資料是 ${clock(made)} 產生的，${ago(Date.now() - made)}`;
+  } catch (e) {
+    $("about").textContent = e instanceof Tell ? e.message : "";
+  }
+}
+
+function busy(on) {
+  $("open").disabled = on;
+  $("open").textContent = on ? "解密中" : "解鎖";
+}
+
+async function unlock() {
+  const password = $("pw").value, mine = ++session;
+  $("problem").textContent = "";
+  if (!password.trim()) { $("problem").textContent = "請先輸入看板密碼。"; $("pw").focus(); return; }
+  if (/[^\x20-\x7e]/.test(password)) { $("problem").textContent = "密碼裡有中文或全形字。請切換成英文鍵盤，再輸入一次。"; $("pw").focus(); return; }
+  busy(true);
+  $("status").textContent = "解密中";
+  let snap, trouble = "";
+  try {
+    if (!globalThis.crypto?.subtle) throw new Tell("這個瀏覽器在這裡不能解密。請用 https 開頭的網址，或更新 iOS。");
+    file = await readFile().catch(e => { if (file) return file; throw e; });       // offline: the copy already on the page will do
+    snap = await decryptSnapshot(file, password);
+  } catch (e) {
+    trouble = e instanceof Tell ? e.message : "打不開：密碼不對，或資料檔被改過。";
+  }
+  if (mine !== session) return;
+  busy(false);
+  $("status").textContent = "";
+  if (snap) {
+    $("pw").value = "";
+    try { return show(snap, mine); }
+    catch (e) {                                              // the password was right: do not send anybody looking for a typo
+      lock();
+      trouble = `密碼正確，但頁面顯示時出錯，需要修程式（${e.name}: ${e.message}）。`;
+    }
+  }
+  $("problem").textContent = trouble;
+  $("pw").select();
+}
+
+function show(snap, mine) {
+  const made = Date.parse(snap.generated_at), synced = snap.last_full_sync && Date.parse(snap.last_full_sync);
+  const pairs = [...new Set([...snap.positions, ...snap.wallets.flatMap(w => w.items)].map(p => p.pair).filter(Boolean))];
+  let live = {};
+  const total = el("div"), coins = el("div", { class: "coins" }), wallets = el("div");
+  const kind = el("dt"), at = el("dd"), aside = el("dd", { class: "aside" }), again = el("button", { type: "button" }, "更新現價");
+  const line = (label, ms, never) => el("div", {}, el("dt", {}, label), el("dd", {}, ms ? clock(ms) : never),
+    el("dd", { class: "end" }, ms ? ago(Date.now() - ms) : ""));
+  const freshness = el("dl", { class: "times" }, el("div", {}, kind, at, el("dd", { class: "end" }, pairs.length ? again : ""), aside),
+    line("資料產生", made), line("完整同步", synced, "還沒有過"));
+
+  /** label and time of the prices in use, and what is special about them */
+  function paint(label, when, special = "") {
+    const v = valuation(snap, live), rates = [...v.rows.map(r => r.rate), v.rate].filter(r => r !== null), scale = reach(rates);
+    total.replaceChildren(totalBlock(v, scale));
+    coins.replaceChildren(positionsBlock(v, scale, snap.realized));
+    wallets.replaceChildren(...snap.wallets.map(w => walletBlock(w, live, made)));
+    kind.textContent = label;
+    at.textContent = when;
+    aside.textContent = special;
+    aside.hidden = !special;
+  }
+  async function refresh() {
+    again.disabled = true;
+    const got = await Promise.all(pairs.map(ticker)), fresh = pairs.map((p, i) => [p, got[i]]).filter(([, t]) => t);
+    if (mine !== session) return;
+    again.disabled = false;
+    live = { ...live, ...Object.fromEntries(fresh) };           // what could not be read again keeps its last price
+    const times = Object.values(live).map(t => t.at), missing = snap.positions.filter(p => p.pair && !live[p.pair]).map(p => p.name);
+    const failed = fresh.length ? "" : "讀不到 OKX 現價";
+    if (!times.length) paint("上次價格", clock(made), failed);
+    else paint("OKX 現價", clock(Math.min(...times)), missing.length ? `${missing.join("、")} 讀不到現價，用上次價格` : failed);
+    $("status").textContent = failed || "已更新成 OKX 現價";
+  }
+
+  const old = staleness(snap, Date.now());
+  const warning = old && el("div", { class: "note", role: "alert" },
+    draw("svg", { viewBox: "0 0 22 22", "aria-hidden": "true" }, draw("path", { d: "M11 1.5 21 20H1z", fill: "none", stroke: "currentColor", "stroke-width": 1.8, "stroke-linejoin": "round" }),
+      draw("path", { d: "M11 8v5.5M11 16.2v.6", stroke: "currentColor", "stroke-width": 1.9, "stroke-linecap": "round" })),
+    el("p", {}, el("strong", {}, old[0]), old[1]));
+  paint("上次價格", clock(made), pairs.length ? "正在讀 OKX 現價" : "");
+  $("board").replaceChildren(...[warning, el("div", {}, total, freshness, weekBlock(snap, Date.now()), cashBlock(snap)), coins,
+    chartBlock(snap.history), wallets].filter(Boolean));
+  $("demo").hidden = !snap.demo;
+  $("gate").hidden = true;
+  $("board").hidden = $("lock").hidden = false;
+  document.body.classList.add("is-open");
+  scrollTo(0, 0);
+  $("board").focus({ preventScroll: true });
+  $("status").textContent = "已解鎖";
+  again.addEventListener("click", refresh);
+  if (pairs.length) refresh();
+}
+
+/** Nothing decrypted stays behind: the board is emptied and running work is told to forget its result. */
+function lock(why = "") {
+  const wasOpen = !$("board").hidden;
+  session++;
+  $("board").replaceChildren();
+  $("board").hidden = $("lock").hidden = $("demo").hidden = true;
+  $("gate").hidden = false;
+  document.body.classList.remove("is-open");
+  $("pw").value = "";
+  peek(false);
+  busy(false);
+  if (!wasOpen) return;
+  $("problem").textContent = why;
+  $("status").textContent = why ? "" : "已鎖定";
+  scrollTo(0, 0);
+  lookOutside();
+}
+
+function peek(on) {
+  $("pw").type = on ? "text" : "password";
+  $("peek").setAttribute("aria-pressed", String(on));
+  $("peek").textContent = on ? "隱藏密碼" : "顯示密碼";
+}
+
+$("gate").hidden = false;
+if (self !== top) return $("gate").replaceChildren(el("p", {}, "為了安全，這個頁面不能放在別的網頁裡面打開。"));
+lookOutside();
+$("gate").addEventListener("submit", e => { e.preventDefault(); unlock(); });
+$("peek").addEventListener("click", () => peek($("pw").type === "password"));
+$("lock").addEventListener("click", () => lock());
+addEventListener("pagehide", () => lock());
+document.addEventListener("visibilitychange", () => {
+  clearTimeout(awayTimer);
+  const autoLock = () => lock("離開超過 5 分鐘，已自動鎖定。");
+  if (document.hidden) {
+    awaySince = Date.now();
+    awayTimer = setTimeout(autoLock, AWAY);
+  } else if ($("board").hidden) lookOutside();
+  else if (Date.now() - awaySince >= AWAY) autoLock();      // iOS stops timers in the background: count again on return
+});
+})();
+</script>
+</body>
+</html>
