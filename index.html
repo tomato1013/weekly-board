@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lxSnLppnEJrjCgfiBlhZMmZ/fjkMKydJOo8mxkNAD9s='; style-src 'sha256-MpBpTnsXPN7uKvvWN0Nqpb2Kj62ij/XD8Tyz2vfuUfA='; connect-src https://raw.githubusercontent.com/tomato1013/weekly-board-data/main/snapshot.json https://www.okx.com https://openapi.okx.com https://api.coinbase.com https://open.er-api.com https://api.geckoterminal.com https://api.kraken.com https://agg-api.minswap.org; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E4YWAwJll1Fz39zOGEnFD9tbbiOkPeFB3vddkSc6u+8='; style-src 'sha256-qSzxDuSfJwvWDi9B48dSFlFR5YziR/20gASYlE98fUs='; connect-src https://raw.githubusercontent.com/tomato1013/weekly-board-data/main/snapshot.json https://www.okx.com https://openapi.okx.com https://api.coinbase.com https://open.er-api.com https://api.geckoterminal.com https://api.kraken.com https://agg-api.minswap.org; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)">
@@ -54,9 +54,9 @@ a { color: inherit; text-decoration-color: var(--rule); text-decoration-thicknes
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 #board:focus { outline: none; }
 
-.masthead { display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; min-height: 3rem; white-space: nowrap; }
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: .75rem; min-height: 3rem; white-space: nowrap; }
 .masthead h1 { margin-right: auto; font-weight: 400; }
-.masthead button { margin: 0 -.75rem 0 auto; font-weight: 400; }
+.masthead button { margin-right: -.75rem; font-weight: 400; }
 
 /* ---------- the locked page: a line to write on, one key on each side of the red line */
 #gate { padding-top: 14vh; padding-top: 14svh; }
@@ -471,11 +471,11 @@ function morph(was, is) {
 /** What is left and what is right of the red line. */
 const row = (cls, left, right, ...more) => el("div", { class: `row halves ${cls}` }, el("div", {}, ...left), el("div", {}, ...right), ...more);
 const heads = (id, title, left, right) => row("ruled heads", [el("h2", { id }, title), el("b", { class: "soft" }, left)], [soft(right)]);
-/** From the red line: how much more (right) or less (left) it is worth than what was put in. part: -1..1 of the scale. */
-function bar(part) {
+/** From the red line: how much more (right) or less (left) it is worth than what was put in. part: -1..1 of the scale, free: room to leave at the end. */
+function bar(part, free = "0px") {
   if (!part) return null;
   const line = el("i", { class: `bar ${part < 0 ? "left" : "right"}`, "aria-hidden": "true" });
-  line.style.width = `${Math.min(1, Math.abs(part)) * 50}%`;
+  line.style.width = `calc((50% - ${free}) * ${Math.min(1, Math.abs(part))})`;
   line.style[part < 0 ? "right" : "left"] = "50%";
   return line;
 }
@@ -495,13 +495,12 @@ const each = (b, x) => x === null || !b.twd ? price(x) : price(x * b.rate.value)
 
 function sayPart(b) {
   const first = verdict(b.snap, b.now), box = ({ act, head, tell }) => el("div", { class: act ? "say act" : "say", role: act ? "alert" : null }, el("p", {}, head), tell ? el("p", {}, tell) : null);
-  if (!b.snap.positions.length) first.tell += (first.tell ? " " : "") + "帳本裡還沒有成交紀錄。買到第一筆之後，這裡會列出投入多少、現在值多少。";
   const left = b.snap.chain.flatMap((c, i) => {
     const gone = (b.wallet[i]?.moves || []).filter(m => m.gone).map(m => `${m.name}\u00a0${quantity(m.diff)}`);
     return gone.length ? [box({ act: true, head: `${c.label} 錢包少了 ${gone.join("、")}`,
       tell: `和 ${clock(Date.parse(b.snap.wallets[i].at))} 記下的比。是你自己轉出或換掉的，就不用處理；不是的話，請馬上打開錢包檢查。` })] : [];
   });
-  return el("div", { class: "says" }, ...left, box(first));
+  return el("div", { class: "says" }, ...left, box(first), b.snap.positions.length ? null : el("p", {}, "帳本裡還沒有成交紀錄。買到第一筆之後，這裡會列出投入多少、現在值多少。"));
 }
 
 function sumPart(b, v, scale) {
@@ -553,6 +552,7 @@ function coinsPart(b, v, scale) {
   }
   const done = Number(b.snap.realized);
   if (/[1-9]/.test(F2.format(done))) box.append(row("ruled settled", ["已實現損益"], [soft("沒算在上面"), el("b", {}, plus(b, done))]));
+  box.append(el("p", { class: "soft across" }, "粗線和綠色從紅線往左，比投入少；往右，比投入多。"));
   return box;
 }
 
@@ -577,12 +577,13 @@ function curvePart(b) {
   const marks = ticks(lo, hi, 3), whole = marks.every(Number.isInteger) ? F0 : F2, room = em * 0.72 * 0.62 * Math.max(...marks.map(n => whole.format(n).length)) + 6;
   const left = room < W * 0.35 ? room : 1, from = points[0].at, span = points[last].at - from || 1, x = t => left + (W - 5 - left) * (t - from) / span;            // very large text: no labels, the line above has the numbers
   const y = n => top + (H - top - foot) * (1 - (n * factor - lo) / (hi - lo));
-  const path = k => points.map((q, i) => `${i ? "L" : "M"}${x(q.at).toFixed(1)} ${y(q[k]).toFixed(1)}`).join("");
-  const back = points.slice().reverse().map(q => `L${x(q.at).toFixed(1)} ${y(q.cost).toFixed(1)}`).join("");
+  const spots = k => points.map(q => [x(q.at).toFixed(1), y(q[k]).toFixed(1)]), costs = spots("cost");
+  const worth = "M" + spots("value").join("L"), stairs = `M${costs[0]}` + costs.slice(1).map(([a, c]) => `H${a}V${c}`).join("");              // money goes in at once, not little by little
+  const back = costs.slice(1).reverse().map(([a, c], i) => `L${a} ${c}V${costs[last - 1 - i][1]}`).join("") + `L${costs[0]}`;
   const svg = draw("svg", { class: "plot", viewBox: `0 0 ${W} ${H}`, height: H, "aria-hidden": "true" });
-  svg.append(draw("path", { class: "between", d: `${path("value")}${back}Z` }));
+  svg.append(draw("path", { class: "between", d: `${worth}${back}Z` }));
   for (const n of marks) svg.append(draw("line", { class: "grid", x1: left, x2: W, y1: y(n / factor), y2: y(n / factor) }), left > 1 ? draw("text", { class: "tick", x: 0, y: y(n / factor), dy: ".35em" }, whole.format(n)) : "");
-  svg.append(draw("path", { class: "cost", d: path("cost") }), draw("path", { class: "value", d: path("value") }));
+  svg.append(draw("path", { class: "cost", d: stairs }), draw("path", { class: "value", d: worth }));
   if (at !== last) svg.append(draw("line", { class: "cross", x1: x(p.at), x2: x(p.at), y1: top, y2: H - foot }));
   svg.append(draw("circle", { class: "dot on-cost", r: 4, cx: x(p.at), cy: y(p.cost) }), draw("circle", { class: "dot on-value", r: 4, cx: x(p.at), cy: y(p.value) }));
   const day = t => span > 300 * DAY ? `${dayOf(t).slice(0, 4)}/${Number(dayOf(t).slice(5, 7))}` : shortDay(dayOf(t));
@@ -606,7 +607,7 @@ function weeksPart(b) {
   weeks.slice(0, b.allWeeks ? weeks.length : FIRST).forEach((w, i) => {
     if (i && w.week.slice(0, 4) !== weeks[i - 1].week.slice(0, 4)) lines.push(el("li", { class: "year" }, `${w.week.slice(0, 4)} 年`));
     lines.push(el("li", {}, row("", [el("span", {}, shortDay(w.week)), voice(" 那週，投入 "), el("b", {}, amount(b, w.cost))],
-      [voice(" 報酬率 "), soft(percent(w.rate)), voice(" 那時值 "), el("b", {}, amount(b, w.value))], bar(w.rate === null ? 0 : w.rate / scale))));
+      [voice(" 報酬率 "), soft(percent(w.rate)), voice(" 那時值 "), el("b", {}, amount(b, w.value))], bar(w.rate === null ? 0 : w.rate / scale, "3.3rem"))));             // the date stays free
   });
   return el("section", { "aria-labelledby": "weeks" }, heads("weeks", "每週", "投入", "那時值"), el("ul", { class: "weeks" }, ...lines),
     weeks.length > FIRST && !b.allWeeks ? key("weeks", {}, `更早的 ${weeks.length - FIRST} 週`) : null);
@@ -641,7 +642,7 @@ function walletPart(b, w, i) {
 /** Where the numbers come from, and the exact times that stand nowhere above. */
 function sourcePart(b) {
   const link = (href, text) => el("a", { href, rel: "noreferrer" }, text), synced = b.snap.last_full_sync && Date.parse(b.snap.last_full_sync), others = Object.entries(b.others);
-  const p = el("p", { class: "soft source" }, `持有量是 ${synced ? clock(synced) : "（還沒有過）"} 和 OKX 同步的，檔案 ${clock(Date.parse(b.snap.generated_at))} 產生。`);
+  const p = el("p", { class: "soft source" }, `${synced ? `持有量是 ${clock(synced)} 和 OKX 同步的，` : ""}檔案 ${clock(Date.parse(b.snap.generated_at))} 產生。`);
   if (b.twd) p.append("匯率：", b.rate.from === "ER" ? link("https://www.exchangerate-api.com", "Rates By Exchange Rate API") : b.rate.from, "。");
   for (const [name, q] of others) p.append(`${name} 的價格：`, q.from === "GeckoTerminal" ? link("https://www.geckoterminal.com", "GeckoTerminal") : q.from, `，${moment(q.at, b.now)}。`);
   return p;
