@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E4YWAwJll1Fz39zOGEnFD9tbbiOkPeFB3vddkSc6u+8='; style-src 'sha256-qSzxDuSfJwvWDi9B48dSFlFR5YziR/20gASYlE98fUs='; connect-src https://raw.githubusercontent.com/tomato1013/weekly-board-data/main/snapshot.json https://www.okx.com https://openapi.okx.com https://api.coinbase.com https://open.er-api.com https://api.geckoterminal.com https://api.kraken.com https://agg-api.minswap.org; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-coKKeblvV3syGEQVxYyCQirbCzHKWDCIuBHKh6JRFZo='; style-src 'sha256-qSzxDuSfJwvWDi9B48dSFlFR5YziR/20gASYlE98fUs='; connect-src https://raw.githubusercontent.com/tomato1013/weekly-board-data/main/snapshot.json https://www.okx.com https://openapi.okx.com https://api.coinbase.com https://open.er-api.com https://api.geckoterminal.com https://api.kraken.com https://agg-api.minswap.org; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)">
@@ -248,7 +248,7 @@ const money = x => written(x, F2, "");
 const change = x => written(x, F2, "+");
 const percent = x => x === null ? NONE : written(x * 100, F1, "+") + "%";
 /** Below 0.01 at least four digits: some coins cost less than a millionth of a dollar. */
-const price = x => x === null ? NONE : (x >= 1 ? F2 : x >= 0.01 || !(x > 0) ? F4 : digits(Math.max(7, 3 - Number(x.toExponential().split("e")[1])))).format(x);
+const price = x => x === null ? NONE : (x >= 1 ? F2 : x >= 0.01 || !(x > 0) ? F4 : digits(Math.min(20, Math.max(7, 3 - Number(x.toExponential().split("e")[1]))))).format(x);
 /** Quantities are cut, not rounded, to 8 places: never more than there is. Works on the text, so no digit is lost.
     Of a hundred thousand coins and more only whole ones are shown. */
 function quantity(s) {
@@ -331,7 +331,11 @@ function verdict(snap, now) {
   const key = stuck(n => n.includes("金鑰")), usdt = stuck(n => n.startsWith("USDT 不足"));
   if (key || usdt)
     return say(`要處理：${[key && "交易金鑰有問題", usdt && "USDT 不夠"].filter(Boolean).join("、")}`,
-      (key ? "金鑰的做法在另一封信。" : "") + (usdt ? "請在 OKX 入金；錢在資金帳戶的話，先劃轉到交易帳戶。" : "") + "處理好之後，連線時會自動補買。", true);
+      (key ? "金鑰的做法在另一封信。" : "") + (!usdt ? "" : stuck(n => n.includes("子帳戶可用")) ? "照信裡的金額，在 OKX App 從主帳戶轉到子帳戶。" : "請在 OKX 入金；錢在資金帳戶的話，先劃轉到交易帳戶。") + "處理好之後，連線時會自動補買。", true);
+  const asks = snap.asks ?? [];
+  if (asks.length)
+    return say(`要處理：${asks[0].subject}`, `${asks.length > 1 ? `還有${asks.slice(1).map(a => `「${a.subject}」`).join("、")}。` : ""}做法在 ${
+      clock(Date.parse(asks[0].at))} 的信裡。處理過的話，下次連線後這裡就會更新。`, true);
   if (id !== weekOf(now)) return say("這週還沒有新的資料", `Mac 連上網路、跑完之後才會更新。${w ? `下面是 ${shortDay(id)} 那週的。` : ""}`);
   if (!w) return say("這週沒有自動定投的紀錄");
   if (w.status === "paused") return say("暫停中，這週不下單", "額度存進現金池。");
@@ -415,7 +419,10 @@ function against(closes, weeks, price, now) {
 
 /** Believable? The rate by the limits of marketdata.py. A price that is not a third to three times the last known one needs a second witness. */
 const rateOk = (x, usual) => x > 20 && x < 60 && (!usual || Math.abs(x / usual - 1) <= 0.15);
-const priceOk = (x, known) => x > 0 && Number.isFinite(x) && (!known || (x < known * 3 && x > known / 3));
+const priceOk = (x, known) => x > 1e-15 && x < 1e12 && (!known || (x < known * 3 && x > known / 3));
+/** A time of ours, not of the year 200000 or of next month. A phone in another time zone, or a little wrong, is no reason to refuse it. */
+const timeOk = (at, now) => typeof at === "number" && at > 1e12 && at < now + DAY;
+const rowsOk = (rows, step, now) => Array.isArray(rows) && rows.every(c => Array.isArray(c) && Number(c[0]) % step === 0 && timeOk(Number(c[0]), now) && priceOk(Number(c[4]), null));
 
 /** Quantities on the chain are whole numbers of the smallest unit. Kept as such: no digit may appear or get lost. */
 function fromUnits(raw, decimals) {
@@ -429,9 +436,9 @@ function toUnits(text, decimals) {
 /** The answer of Minswap as { name: units }, or null when it is not about this wallet or not of the documented shape. */
 function onChain(chain, answer) {
   if (!answer || answer.wallet !== chain.address || answer.amount_in_decimal !== false || !Array.isArray(answer.balance)) return null;
-  const raw = {};
-  for (const b of answer.balance) { if (!/^\d+$/.test(b?.amount) || typeof b.asset?.token_id !== "string") return null; raw[b.asset.token_id] = b.amount; }
-  return Object.fromEntries(chain.units.map(u => [u.name, BigInt(raw[u.unit] ?? 0)]));
+  const raw = Object.create(null);
+  for (const b of answer.balance) { if (!/^\d{1,30}$/.test(b?.amount) || typeof b.asset?.token_id !== "string") return null; raw[b.asset.token_id] = (raw[b.asset.token_id] ?? 0n) + BigInt(b.amount); }
+  return Object.fromEntries(chain.units.map(u => [u.name, raw[u.unit] ?? 0n]));
 }
 /** Every coin of the wallet, now against the last sync. noise: a difference that staking rewards (not in this answer) and network fees explain. */
 function moved(chain, items, now) {
@@ -688,10 +695,10 @@ async function ticker(pair, known) {
   if (!PAIR.test(pair)) return null;
   const t = await okx(`ticker?instId=${pair}`, a => {
     const t = a.data[0], px = Number(t.last), at = Number(t.ts);
-    return t.instId === pair && priceOk(px, null) && at > 0 ? { price: px, at } : null;
+    return t.instId === pair && priceOk(px, null) && timeOk(at, Date.now()) ? { price: px, at } : null;
   });
   if (!t || priceOk(t.price, known)) return t;
-  const hour = await okx(`history-candles?instId=${pair}&bar=1H&limit=2`, a => a.data.map(c => Number(c[4])).find(x => x > 0) ?? null);
+  const hour = await okx(`history-candles?instId=${pair}&bar=1H&limit=2`, a => a.data.map(c => Number(c[4])).find(x => priceOk(x, null)) ?? null);
   return hour && Math.abs(t.price / hour - 1) < 0.5 ? t : { odd: true };
 }
 
@@ -704,7 +711,7 @@ async function candles(pair, bar, count, step) {
     turn = now + wait + 110;
     await pause(wait);
     const rows = await okx(`history-candles?instId=${pair}&bar=${bar}&limit=${Math.min(300, count - got.length)}${after && `&after=${after}`}`,
-      a => Array.isArray(a.data) && a.data.every(c => Number(c[0]) % step === 0 && Number(c[4]) > 0) ? a.data : null);
+      a => rowsOk(a.data, step, Date.now()) ? a.data : null);
     if (!rows) return got.length ? got : null;
     got.push(...rows);
     if (rows.length < 300) break;
@@ -719,7 +726,7 @@ const rate = async b => await ask(["https://api.coinbase.com/v2/exchange-rates?c
   return a.data.currency === "USDT" && rateOk(x, usualRate(b)) ? { value: x, at: Date.now(), from: "Coinbase" } : null;
 }) ?? await ask(["https://open.er-api.com/v6/latest/USD"], a => {
   const x = Number(a.rates.TWD);
-  return a.base_code === "USD" && rateOk(x, usualRate(b)) ? { value: x, at: a.time_last_update_unix * 1000, from: "ER" } : null;
+  return a.base_code === "USD" && rateOk(x, usualRate(b)) && timeOk(a.time_last_update_unix * 1000, Date.now()) ? { value: x, at: a.time_last_update_unix * 1000, from: "ER" } : null;
 });
 /** Coins that OKX does not have. In US dollars, taken as USDT like everywhere in this project. */
 const other = async (u, known) => await ask([`https://api.geckoterminal.com/api/v2/simple/networks/${u.gecko}/token_price/${u.unit}`], a => {
