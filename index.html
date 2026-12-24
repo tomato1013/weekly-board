@@ -2,7 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-coKKeblvV3syGEQVxYyCQirbCzHKWDCIuBHKh6JRFZo='; style-src 'sha256-qSzxDuSfJwvWDi9B48dSFlFR5YziR/20gASYlE98fUs='; connect-src https://raw.githubusercontent.com/tomato1013/weekly-board-data/main/snapshot.json https://www.okx.com https://openapi.okx.com https://api.coinbase.com https://open.er-api.com https://api.geckoterminal.com https://api.kraken.com https://agg-api.minswap.org; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UPyUMQr0Du3DguCF1KhmZ+4FdzelKoSL1feFFoevrro='; style-src 'sha256-qSzxDuSfJwvWDi9B48dSFlFR5YziR/20gASYlE98fUs='; connect-src https://raw.githubusercontent.com/tomato1013/weekly-board-data/main/snapshot.json https://www.okx.com https://openapi.okx.com https://api.coinbase.com https://open.er-api.com https://api.geckoterminal.com https://api.kraken.com https://agg-api.minswap.org; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)">
@@ -346,6 +346,7 @@ function verdict(snap, now) {
   if (open.length) return say(bought ? `${did}，還有 ${open.length} 筆沒買完` : `這週的 ${open.length} 筆還沒買到`, "程式會自己再試；要你處理的事，會另外寄信。");
   if (rolls >= 1) return say(`${did}，沒買到的 ${money(rolls)} 併入下週`, "不用處理。");
   if (orders.some(o => o.status === CANCELLED)) return say(did, "因為暫停沒送出的部分退回現金池。不用處理。");
+  if (Number(w.contribution ?? 1) === 0 && total(orders, "planned") < 1) return say("這週沒有新的錢，所以沒有買", "不用處理。");
   return total(orders, "planned") ? say(`${did}，計畫的都買了`, "不用處理。") : say("這週沒有要買的", "不用處理。");
 }
 
@@ -541,7 +542,8 @@ function weekPart(b) {
   const t = b.snap.trend, now = t && b.live[t.pair], off = now && b.days?.[t.pair] ? against(b.days[t.pair], t.weeks, now.price, b.now) : null;
   const decided = w.zone && w.trend && w.tier && w.share !== null && w.contribution !== null;
   if (decided || off) box.append(el("p", { class: "soft across" },
-    decided ? `${shortDay(id)} 的決策：估值${w.zone}、趨勢${w.trend}，${w.tier}檔，買額度 ${amount(b, Number(w.contribution))} 的 ${Math.round(Number(w.share) * 100)}%。` : "",
+    decided ? `${shortDay(id)} 的決策：估值${w.zone}、趨勢${w.trend}，${w.tier}檔，${
+      Number(w.contribution) ? `買額度 ${amount(b, Number(w.contribution))} 的 ${Math.round(Number(w.share) * 100)}%` : "這週沒有新的錢"}。` : "",
     off ? `${t.name} 現在比 ${t.weeks} 週均線${off.off < 0 ? "低" : "高"} ${F1.format(Math.abs(off.off) * 100)}%。` : ""));
   return box;
 }
@@ -621,9 +623,10 @@ function weeksPart(b) {
 }
 
 function cashPart(b) {
-  const reserve = Number(b.snap.reserve), cash = b.snap.cash;
+  const reserve = Number(b.snap.reserve), cash = b.snap.cash, m = b.snap.month;
   return el("section", { "aria-labelledby": "cash" }, el("h2", { id: "cash" }, "OKX 現金", cash ? el("span", {}, amount(b, Number(cash.usdt))) : ""),
-    cash ? facts([["其中現金池", amount(b, reserve)], ["其餘", amount(b, Number(cash.usdt) - reserve)]]) : el("p", { class: "soft" }, `還沒有讀到 OKX 的餘額。現金池帳面 ${money(reserve)} USDT。`));
+    cash ? facts([["其中現金池", amount(b, reserve)], ["其餘", amount(b, Number(cash.usdt) - reserve)]]) : el("p", { class: "soft" }, `還沒有讀到 OKX 的餘額。現金池帳面 ${money(reserve)} USDT。`),
+    m ? el("p", { class: "soft" }, `這個月轉進 ${amount(b, Number(m.usdt))}，還剩 ${amount(b, Number(m.left))}，分 ${m.weeks} 週投入。`) : null);
 }
 
 /** The wallet as it is on the chain now; without an answer, as it was at the last sync. */
