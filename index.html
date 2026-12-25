@@ -2,199 +2,181 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UPyUMQr0Du3DguCF1KhmZ+4FdzelKoSL1feFFoevrro='; style-src 'sha256-qSzxDuSfJwvWDi9B48dSFlFR5YziR/20gASYlE98fUs='; connect-src https://raw.githubusercontent.com/tomato1013/weekly-board-data/main/snapshot.json https://www.okx.com https://openapi.okx.com https://api.coinbase.com https://open.er-api.com https://api.geckoterminal.com https://api.kraken.com https://agg-api.minswap.org; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GFLAsbxTC8vqj8zb6UvZA4W4ck4SMuOvY3jg6AKvJ4I='; style-src 'sha256-Clxh8m74dGhGDwtgkvZMRcxIMQtHk+hm/jeumkqXF+4='; connect-src https://raw.githubusercontent.com/tomato1013/weekly-board-data/main/snapshot.json https://www.okx.com https://openapi.okx.com https://api.coinbase.com https://open.er-api.com https://api.geckoterminal.com https://api.kraken.com https://agg-api.minswap.org; img-src data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fdfefc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161816" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06080a">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="format-detection" content="telephone=no, date=no, email=no, address=no">
 <meta name="apple-mobile-web-app-title" content="定投看板">
 <meta name="data" content="https://raw.githubusercontent.com/tomato1013/weekly-board-data/main/snapshot.json">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAADFBMVEX///+oxLHINy0XGRoc90VbAAAAYklEQVR42u3XsQ2AIBAF0NNIY+N07GfNdkygC5wJWBiL98ufV5AjEIjIsrcz7deYCU3TNE3T9N/0VrO2RKlfryS8wmiapmfu74f+uEyQpt+cnb6YIE3TtP+lvaRpmqZpejw3ylEIz5yo7moAAAAASUVORK5CYII=">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0AgMAAABAo+6hAAAADFBMVEX///+oxLHINy0XGRoc90VbAAAAYklEQVR42u3XsQ2AIBAF0NNIY+N07GfNdkygC5wJWBiL98ufV5AjEIjIsrcz7deYCU3TNE3T9N/0VrO2RKlfryS8wmiapmfu74f+uEyQpt+cnb6YIE3TtP+lvaRpmqZpejw3ylEIz5yo7moAAAAASUVORK5CYII=">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <title>定投看板</title>
 <style>
-/* One account page, as sold in every stationery shop: white paper, green rules, one red margin line from top to bottom. Left of the red line
-   stands what went in, right of it what it is now. A bar on the rule starts at the red line: to the right it is worth more than was put
-   in, to the left less. That is the only drawing here. Black ground means: he has to do something. See docs/v2/DESIGN.md. */
+/* One instrument. The screen on top shows one curve: everything together, or the coin that was tapped in the list below it. Everything on the
+   page answers one of three questions: what is it worth now, how did it get there, and which coin did it. See docs/v2/DESIGN.md.
+   White is what is measured, amber is what he paid. Green and red say only one thing: more or less than he paid. */
 :root {
-  --paper: #fdfefc; --ink: #17191a; --soft: #525c56; --rule: #b9cfc1; --tint: #cfe4d6; --red: #c8372d;
-  --gutter: 1.2rem; --gap: .65rem;
+  --bg: #06080a; --ink: #f1f5f7; --soft: #93a1ad; --line: #1d262e; --lift: #0e1419; --cost: #f2b544; --up: #35dd9b; --down: #ff6275;
+  --side: 1.15rem; --mono: ui-monospace, "SF Mono", Menlo, "Cascadia Mono", "Roboto Mono", monospace;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #161816; --ink: #eceee9; --soft: #b7c0b9; --rule: #3b4a41; --tint: #2c4035; --red: #e8675b; }
-}
-@media (prefers-contrast: more) { :root { --soft: var(--ink); --rule: var(--ink); } }
+:root[data-red=up] { --up: #ff6275; --down: #35dd9b; }
+@media (prefers-contrast: more) { :root { --soft: var(--ink); --line: #5b6873; } }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-html { overscroll-behavior-y: contain; }                       /* pulling asks for prices; it must not reload and so lock the page */
-html { font-size: 106%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); overscroll-behavior-y: contain; }
 @supports (-webkit-touch-callout: none) { html { font: -apple-system-body; } }   /* iPhone: the text size chosen in iOS */
-body {
-  background: var(--paper); color: var(--ink); line-height: 1.5; font-variant-numeric: tabular-nums; line-break: strict; text-autospace: normal;
+body { background: var(--bg); color: var(--ink); line-height: 1.45; line-break: strict; text-autospace: normal; -webkit-font-smoothing: antialiased;
   font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
-  padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) calc(2.5rem + env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
-}
-.page { max-width: 32rem; margin-inline: auto; container: page / inline-size; }
-h1, h2 { font-size: 1rem; font-weight: 600; }
+  padding: env(safe-area-inset-top) 0 calc(3rem + env(safe-area-inset-bottom)); }
+.page { max-width: 34rem; margin-inline: auto; padding-inline: max(var(--side), env(safe-area-inset-left)) max(var(--side), env(safe-area-inset-right)); container: page / inline-size; }
+h1, h2 { font-size: .95rem; font-weight: 600; }
 ul { list-style: none; }
-strong { font-weight: 600; overflow-wrap: anywhere; }
-small, .soft { font-size: .82rem; color: var(--soft); }
+.n { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.03em; white-space: nowrap; }
+.soft { color: var(--soft); }
+.up { color: var(--up); } .down { color: var(--down); } .paid { color: var(--cost); }
 .voice { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-button { font: inherit; font-weight: 600; min-height: 2.75rem; min-width: 2.75rem; padding: 0 .75rem; border: 0; border-radius: 0; background: none;
-  color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: .3em;
-  cursor: pointer; touch-action: manipulation; }
-button:disabled { opacity: .6; cursor: default; }
-a { color: inherit; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: .3em; }
-::selection { background: var(--tint); color: var(--ink); }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+button { font: inherit; color: inherit; background: none; border: 0; min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:disabled { opacity: .55; cursor: default; }
+a { color: inherit; text-underline-offset: .25em; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 #board:focus { outline: none; }
 
-.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; column-gap: .75rem; min-height: 3rem; white-space: nowrap; }
-.masthead h1 { margin-right: auto; font-weight: 400; }
-.masthead button { margin-right: -.75rem; font-weight: 400; }
+/* ---------- the door */
+#gate { padding-top: 16vh; padding-top: 16svh; }
+#gate h1 { font-size: 1.5rem; padding-bottom: .15rem; }
+#gate label.field { display: block; padding-top: 2.25rem; font-size: .9rem; color: var(--soft); }
+#gate input[type=password], #gate input[type=text]#pw { display: block; width: 100%; height: 3.4rem; font: 1.2rem var(--mono); color: var(--ink); background: none;
+  border: 0; border-bottom: 2px solid var(--soft); border-radius: 0; -webkit-appearance: none; appearance: none; }
+#gate input#pw:focus { outline: none; border-color: var(--ink); }
+#gate .stay { display: flex; align-items: center; gap: .65rem; min-height: 3.25rem; margin-top: .75rem; }
+#gate .stay input { width: 1.35rem; height: 1.35rem; accent-color: var(--up); flex: none; }
+#gate .keys { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; margin-top: .75rem; }
+#open { background: var(--ink); color: var(--bg); font-weight: 600; min-height: 3.25rem; }
+#peek { color: var(--soft); }
+#problem { min-height: 1.5rem; padding-top: 1rem; color: var(--cost); }
+#gate .promise { padding-top: 1.25rem; font-size: .85rem; color: var(--soft); }
 
-/* ---------- the locked page: a line to write on, one key on each side of the red line */
-#gate { padding-top: 14vh; padding-top: 14svh; }
-#gate label { display: block; font-size: 1.35rem; font-weight: 600; padding-top: .25rem; }
-#gate input { display: block; width: 100%; height: 3.5rem; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0;
-  background: none; color: var(--ink); font: inherit; font-size: 1.25rem; -webkit-appearance: none; appearance: none; }
-#gate input:focus { outline: none; border-bottom-width: 3px; }
-#gate .keys { display: grid; grid-template-columns: 1fr 1fr; }
-#gate .keys button { min-height: 3.5rem; }
-#open { background: var(--ink); color: var(--paper); text-decoration: none; }
-#peek { text-align: left; padding-left: 0; border-right: 2px solid var(--red); }
-#problem { min-height: 3rem; padding-top: 1rem; font-weight: 600; }
-#gate .promise { padding-top: 2rem; }
+/* ---------- the screen */
+.bar { display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; justify-content: space-between; min-height: 3rem; font-size: .85rem; }
+.bar button { margin-left: -.6rem; padding: 0 .6rem; }
+.live { display: inline-flex; align-items: center; gap: .5rem; color: var(--soft); margin-left: auto; }
+.live i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--soft); }
+.live.on i { background: var(--up); animation: beat 2.4s ease-out infinite; }
+@keyframes beat { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--up) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 .55rem transparent; } }
+.big { font-size: min(3rem, calc(100cqi / (var(--n, 9) * .62))); font-weight: 500; line-height: 1.05; letter-spacing: -.055em; }
+.big small { font-size: .56em; letter-spacing: -.04em; color: var(--soft); }
+.twd { font-size: 1.2rem; color: var(--soft); padding-top: .2rem; }
+.says { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; padding-top: .55rem; font-size: 1rem; min-height: 2rem; }
+.says .soft { font-size: .9rem; }
 
-/* ---------- first thing: is it all right, does he have to do something */
-.say { padding: .6rem 0 1.4rem; }
-.say p:first-child { font-size: 1.3rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
-.say p + p { font-size: .95rem; padding-top: .15rem; text-wrap: pretty; }
-.say.act { background: var(--ink); color: var(--paper); margin: .25rem calc(-1 * var(--gutter)) 1.4rem; padding: 1rem var(--gutter) 1.1rem; }
-
-/* ---------- the account page */
-.account { position: relative; isolation: isolate; }
-.account::before { content: ""; position: absolute; z-index: -1; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--red); }
-.account section, .account.all { padding-top: 1.75rem; }
-.account section:first-child { padding-top: 0; }
-.row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; align-items: last baseline; }
-.row > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .5rem; padding: .45rem var(--gap) .45rem 0; }
-.row > div + div { padding: .45rem 0 .45rem var(--gap); }
-.row b { font-weight: 400; margin-left: auto; }
-.ruled { border-bottom: 1px solid var(--rule); }
-.bar { position: absolute; bottom: -2px; height: 3px; background: var(--ink); }
-
-.total { font-size: min(1.65rem, calc((50cqi - var(--gap)) / (var(--n, 9) * .6))); font-weight: 600; line-height: 1.25; }
-.total > div, .total > div + div { padding-block: 0; }
-.sum .heads > div, .sum .heads > div + div { padding-bottom: 0; }
-.gain > div, .gain > div + div { padding-top: .1rem; }
-.none { font-size: 1.1rem; }
-.fresh { align-items: start; align-items: first baseline; }
-.fresh button { font-size: .82rem; margin: -.65rem 0 -.65rem auto; padding: 0 0 0 .75rem; min-height: 3rem; }
-.fresh p { flex-basis: 100%; }
-.sum .heads > div { align-items: center; }
-.unit { flex: none; margin: -.75rem 0 -.75rem auto; padding: 0 0 0 .4rem; font-size: .82rem; font-weight: 400; color: var(--soft); text-decoration: none; }
-.row .unit > * + * { margin-left: .45rem; }
-.unit span { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: .3em; }
-.unit b { font-weight: 600; color: var(--ink); }
-
-.remark { font-size: .82rem; color: var(--soft); grid-column: 2; margin-top: -.45rem; padding: 0 0 .45rem var(--gap); text-wrap: pretty; }
-.across { padding: .6rem 0 0; background: var(--paper); text-wrap: pretty; }
-
-summary { cursor: pointer; list-style: none; min-height: 2.75rem; }
-summary::-webkit-details-marker { display: none; }
-summary strong { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: .3em; }
-.inside { padding-bottom: .5rem; align-items: start; }
-.inside > div { display: block; font-size: .92rem; }
-.inside dl div { display: flex; flex-wrap: wrap; column-gap: .5rem; align-items: baseline; }
-.inside dt { font-size: .82rem; color: var(--soft); }
-.inside dd { margin-left: auto; }
-.inside .long { font-size: min(1em, calc((50cqi - var(--gap)) / (var(--n) * .66))); }
-
-/* ---------- the same red line, laid on its side: put in over time in red, worth in ink */
-.reading > div, .reading > div + div { padding-block: .3rem .1rem; column-gap: .3rem; }
-.mark { width: 1.1rem; height: .66rem; margin-right: .35rem; vertical-align: -.02rem; }
-.drawing { position: relative; background: var(--paper); padding-top: .25rem; }
-.plot { display: block; width: 100%; touch-action: pan-y; overflow: visible; }
-.drawing input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
-.drawing:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
-.between { fill: var(--tint); }
-.grid { stroke: var(--rule); stroke-width: 1; }
-.tick { fill: var(--soft); font-size: .72rem; }
-.cost, .value { fill: none; stroke-width: 2; stroke-linejoin: round; }
-.cost { stroke: var(--red); } .value { stroke: var(--ink); }
-.on-cost { fill: var(--red); } .on-value { fill: var(--ink); }
-.dot { stroke: var(--paper); stroke-width: 2; }
+.plot { position: relative; margin: .5rem calc(-1 * var(--side)) 0; }
+.plot svg { display: block; width: 100%; touch-action: pan-y; overflow: visible; cursor: crosshair; }
+.plot input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.plot:focus-within { outline: 2px solid var(--soft); }
+.grid { stroke: var(--line); stroke-width: 1; }
+.tick { fill: var(--soft); font: .68rem var(--mono); letter-spacing: -.02em; }
+.halo { fill: none; stroke: var(--ink); stroke-width: 7; opacity: .1; stroke-linejoin: round; }
+.trace { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.base { fill: none; stroke: var(--cost); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.under { opacity: .85; }
+.under stop:first-child { stop-opacity: .3; } .under stop:last-child { stop-opacity: 0; }
+.under.up stop { stop-color: var(--up); } .under.down stop { stop-color: var(--down); }
+.bought { fill: var(--bg); stroke: var(--cost); stroke-width: 1.8; }
+.edge { fill: var(--cost); font: .72rem system-ui, sans-serif; }
+.head { fill: var(--ink); } .ring { fill: none; stroke: var(--ink); transform-box: fill-box; transform-origin: center; animation: ring 2.4s ease-out infinite; }
+@keyframes ring { 0% { transform: scale(1); opacity: .8; } 80%, 100% { transform: scale(4.5); opacity: 0; } }
 .cross { stroke: var(--soft); stroke-width: 1; }
-.ranges { display: flex; flex-wrap: wrap; column-gap: .5rem; background: var(--paper); margin-left: -.5rem; }
-.ranges button { padding: 0 .5rem; font-size: .9rem; font-weight: 400; }
-.ranges [aria-pressed=true] { font-weight: 600; text-decoration-color: var(--ink); }
-.curve .across { padding-top: .1rem; }
+.wait { display: grid; place-items: center; color: var(--soft); font-size: .9rem; }
+.ranges { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-bottom: 1px solid var(--line); }
+.ranges button { min-width: 0; font-size: .9rem; color: var(--soft); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.ranges [aria-pressed=true] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
 
-/* ---------- one line per week, the newest first: together the lines draw the picture */
-.weeks { font-size: .94rem; }
-.weeks .row > div { padding-block: .16rem; }
-.weeks .bar { top: 0; bottom: 0; height: auto; z-index: -2; background: var(--tint); }
-.weeks .year { font-size: .82rem; color: var(--soft); padding-top: .4rem; }
-.weeks + button { font-size: .94rem; background: var(--paper); padding-left: 0; }
+/* ---------- the numbers under the curve */
+.facts { display: grid; grid-template-columns: 1fr 1fr; }
+.facts > div { padding: .85rem 0 .8rem; border-bottom: 1px solid var(--line); min-width: 0; }
+.facts > div:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--line); }
+.facts .whole { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; padding-left: 0; border-left: 0; }
+.facts dt { font-size: .82rem; color: var(--soft); }
+.facts dd { font-size: 1.08rem; }
+.facts dd + dd { font-size: .86rem; color: var(--soft); }
+.facts dd .n { font-size: min(1em, calc(46cqi / (var(--n, 10) * .6))); }
 
-/* ---------- after the account has ended */
-.rest section { padding-top: 2.25rem; }
-.rest h2 { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: .75rem; }
-.rest dl, .rest ul { padding: .25rem 0; }
-.rest dl div, .rest li { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; padding: .45rem 0; border-bottom: 1px solid var(--rule); }
-.rest dd, .rest li > span:last-of-type { margin-left: auto; }
-.rest li strong { min-width: 3.75rem; }
-.rest li p { flex-basis: 100%; padding: 0; }
-.rest .source { padding-top: 2.25rem; overflow-wrap: anywhere; }
-.rest section p { padding-top: .35rem; text-wrap: pretty; }
+/* ---------- one row per coin, the one that earned most on top */
+.list { padding-top: 2rem; }
+.list > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: .4rem; }
+.list > header .soft { font-size: .82rem; }
+.list > p { font-size: .92rem; color: var(--soft); padding-bottom: .5rem; text-wrap: pretty; }
+.coin { display: grid; grid-template-columns: minmax(4.6rem, 1fr) minmax(3rem, 5.2rem) minmax(8.2rem, auto); align-items: center; column-gap: .9rem; width: 100%; text-align: left; padding: .8rem 0 .7rem; border-top: 1px solid var(--line); min-height: 4.4rem; position: relative; }
+.coin b { font-weight: 600; font-size: min(1.05rem, 12cqi); display: block; }
+.coin span { display: block; }
+.coin small { display: block; font-size: min(.8rem, 7.5cqi); color: var(--soft); }
+.coin small.up { color: var(--up); } .coin small.down { color: var(--down); }
+.coin .right { text-align: right; }
+.coin .right > .n:first-child { font-size: min(1.05rem, 9cqi); }
+.coin[aria-pressed=true] { background: var(--lift); box-shadow: 0 0 0 .5rem var(--lift); clip-path: inset(0 -.5rem); }
+@media (hover: hover) { .coin:hover b { text-decoration: underline; text-underline-offset: .25em; } }
+.spark { width: 100%; height: 2rem; overflow: visible; }
+.spark path { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.coin .gain { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; margin-top: .45rem; position: relative; height: 1.35rem; font-size: min(.86rem, 4.4cqi); }
+.gain::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--soft); opacity: .5; }
+.gain i { position: absolute; top: .1rem; bottom: .1rem; min-width: 2px; opacity: .32; }
+.gain i.up { left: 50%; background: var(--up); } .gain i.down { right: 50%; background: var(--down); }
+.gain .n { position: relative; padding-inline: .5rem; }
+.gain .up.n { grid-column: 1; grid-row: 1; text-align: right; } .gain .down.n { grid-column: 2; grid-row: 1; }
+.flash-a { animation: flash-a 1.1s ease-out; } .flash-b { animation: flash-b 1.1s ease-out; }
+@keyframes flash-a { from { color: var(--go); } } @keyframes flash-b { from { color: var(--go); } }
+.flash-a, .flash-b { --go: var(--up); } .fell { --go: var(--down); }
 
-/* ---------- large text (iOS setting): both halves below each other, the red line stays as a mark on each rule */
-@container page (max-width: 15.5rem) {
-  .account::before { display: none; }
-  .row { display: block; }
-  .row > div, .row > div + div { padding: .1rem 0; }
-  .row > div:first-child { padding-top: .45rem; }
-  .row > div + div { padding-bottom: .5rem; }
-  .row b, .row strong, .gain span, .inside dd, .rest dd, .rest h2 span, .rest li span, .fresh p { font-size: min(1em, 12cqi); }
-  .unit { font-size: min(.82rem, 12cqi); }          /* a number cannot wrap: 13 characters must fit */
-  .total { font-size: min(1.65rem, calc(100cqi / (var(--n, 9) * .6))); }
-  .halves .voice { position: static; width: auto; height: auto; clip-path: none; font-size: .82rem; color: var(--soft); }
-  .heads > div + div, .heads b, .money > div:first-child, .money .soft { display: none; }
-  .money > div + div { display: flex; }
-  .money .unit b { display: inline; font-size: 1em; }
-  .say p:first-child { font-size: min(1.3rem, 13cqi); }
-  .ruled::after { content: ""; position: absolute; left: calc(50% - 1px); bottom: -.35rem; height: .7rem; width: 2px; background: var(--red); }
-  .weeks .bar { top: auto; bottom: -2px; height: 3px; background: var(--ink); }
-  .inside .long { font-size: min(1em, calc(100cqi / (var(--n) * .66))); }
-  .remark { margin-top: 0; padding-left: 0; }
+.sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--soft); }
+.sum .right { text-align: right; margin-left: auto; font-size: min(1em, 8cqi); } .sum small { display: block; font-size: .86rem; color: var(--soft); }
+.buys li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--line); font-size: .92rem; }
+.buys li .n { font-size: min(1em, 6cqi); } .buys li > :last-child { margin-left: auto; }
+.warn { border-left: 3px solid var(--cost); padding: .3rem 0 .3rem .8rem; margin-top: 1rem; font-size: .92rem; }
+.foot { padding-top: 2.25rem; font-size: .82rem; color: var(--soft); }
+.foot p { padding-bottom: .6rem; text-wrap: pretty; }
+.foot button { text-decoration: underline; text-underline-offset: .25em; margin-right: 1.25rem; min-width: 0; }
+
+@container page (max-width: 19rem) {                                            /* large text: the little curve goes first */
+  .coin { grid-template-columns: minmax(0, 1fr) auto; } .coin .mid { display: none; }
 }
-@media (min-width: 60rem) {
-  body.is-open .page { max-width: 62rem; }
-  #board { display: grid; grid-template: "say say" auto "now all" auto "rest all" 1fr / 1fr 1fr; column-gap: 5rem; }
-  .says { grid-area: say; } .now { grid-area: now; } .all { grid-area: all; align-self: start; } .rest { grid-area: rest; }
-  .say.act { margin-inline: 0; }
-  .account.all { padding-top: 0; }
+@container page (max-width: 13.5rem) {                                          /* very large text: everything below each other */
+  .facts { grid-template-columns: 1fr; } .facts > div:nth-child(even) { padding-left: 0; border-left: 0; }
+  .facts dd .n { font-size: min(1em, calc(96cqi / (var(--n, 10) * .6))); }
+  .coin { grid-template-columns: 1fr; } .coin .right { text-align: left; }
+  .twd, .says { font-size: min(1.2rem, 7cqi); } .ranges button { font-size: min(.9rem, 5.2cqi); }
 }
+@media (min-width: 62rem) {
+  .page.wide { max-width: 82rem; padding-inline: 3rem; }
+  .wide #board { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(24rem, 1fr); column-gap: 4rem; align-items: start; }
+  .wide .screen { position: sticky; top: 0; }
+  .wide .rest .list:first-child { padding-top: 3rem; }
+  .wide .facts.six { grid-template-columns: repeat(3, 1fr); }
+  .wide .facts.six > div { padding-left: 1rem; border-left: 1px solid var(--line); }
+  .wide .facts.six > div:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+  .wide .facts dd .n { font-size: 1em; }
+  .big { font-size: 3.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="page">
-  <div class="masthead"><h1>定投看板</h1><span class="soft" id="demo" hidden>示範資料</span><button type="button" id="lock" hidden>鎖定</button></div>
-  <noscript><p>解密是在這支手機上進行的，所以要先允許這個頁面執行 JavaScript。</p></noscript>
+<div class="page" id="page">
+  <noscript><p>解密是在這台裝置上進行的，所以要先允許這個頁面執行 JavaScript。</p></noscript>
   <main>
-    <form id="gate" hidden>
+    <form id="gate" hidden autocomplete="on">
+      <h1>定投看板</h1>
       <p id="about" class="soft">正在讀取資料檔</p>
-      <label for="pw">看板密碼</label>
+      <input class="voice" id="who" type="text" autocomplete="username" value="看板" readonly tabindex="-1" aria-hidden="true">
+      <label class="field" for="pw">看板密碼</label>
       <input id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="200" aria-describedby="problem">
-      <div class="keys"><button type="button" id="peek" aria-pressed="false">顯示密碼</button><button type="submit" id="open">解鎖</button></div>
+      <label class="stay"><input type="checkbox" id="stay" checked>記住這台裝置，下次不用輸入</label>
+      <div class="keys"><button type="button" id="peek" aria-pressed="false">顯示</button><button type="submit" id="open">打開</button></div>
       <p id="problem" role="alert"></p>
-      <p class="soft promise">只在手機上解密。密碼不會送出，也不會存下來。</p>
+      <p class="promise">只在這台裝置上解密，密碼不會送出去。記住之後，能解鎖這台裝置的人就看得到內容。</p>
     </form>
     <div id="board" tabindex="-1" aria-label="看板內容" hidden></div>
   </main>
@@ -212,6 +194,8 @@ const TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/;
 const fromBase64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const utf8 = s => new TextEncoder().encode(s);
 const tidyPassword = p => p.trim().split(/\s+/).join(" ");
+/** The program makes passwords like abcd-efgh-jkmn-pqrs. On a phone the dashes and the capital at the start are a nuisance: they are not needed. */
+const readings = p => { const t = tidyPassword(p), bare = t.replace(/[\s-]/g, "").toLowerCase(); return [...new Set([t, ...(/^[a-z2-9]{16}$/.test(bare) ? [bare.match(/.{4}/g).join("-")] : [])])]; };
 
 /** What is wrong with the public part of the file, in words, or "" when it can be opened. */
 function fileProblem(f) {
@@ -222,9 +206,10 @@ function fileProblem(f) {
   return ok ? "" : "資料檔的格式不對，可能沒有上傳完整。";
 }
 
+/** The password as a key of the browser. It can open files, and nobody can read the password out of it, not even this page. */
+const secretOf = password => crypto.subtle.importKey("raw", utf8(tidyPassword(password)), "PBKDF2", false, ["deriveKey"]);
 /** Throws when the password is wrong or when anything in the file was changed. */
-async function decryptSnapshot(f, password) {
-  const secret = await crypto.subtle.importKey("raw", utf8(tidyPassword(password)), "PBKDF2", false, ["deriveKey"]);
+async function openWith(f, secret) {
   const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: fromBase64(f.salt), iterations: f.iter },
     secret, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
   const publicPart = utf8(JSON.stringify(["dca-snapshot", f.v, f.iter, f.generated_at, f.last_full_sync]));
@@ -232,6 +217,7 @@ async function decryptSnapshot(f, password) {
     key, fromBase64(f.ct));
   return JSON.parse(new TextDecoder().decode(plain));
 }
+const decryptSnapshot = async (f, password) => openWith(f, await secretOf(password));
 /* [/open] */
 
 /* [figures] Numbers and dates, written the way `./dca holdings` writes them. The tests compare both. */
@@ -268,12 +254,8 @@ function ago(ms) {
   const m = Math.floor(ms / 6e4);
   return m < 1 ? "剛剛" : m < 60 ? `${m} 分鐘前` : m < 48 * 60 ? `${Math.floor(m / 60)} 小時前` : `${Math.floor(m / 1440)} 天前`;
 }
-/** The Monday (UTC) a week is named after, as in the ledger. */
-function weekOf(ms) {
-  const d = new Date(ms);
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - (d.getUTCDay() + 6) % 7)).toISOString().slice(0, 10);
-}
 const shortDay = day => `${Number(day.slice(5, 7))}/${Number(day.slice(8, 10))}`;
+const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
 
 /** Values with the newest prices we have. live: { pair: { price, at } }. Same rules as holdings.view(). */
 function valuation(snap, live) {
@@ -311,111 +293,58 @@ function ticks(lo, hi, n) {
   for (let k = Math.ceil(lo / step); k * step <= hi; k++) out.push(k * step);
   return out;
 }
-/** The end of the common scale for all bars: a round percentage, never below 10 %. */
-const reach = rates => [0.1, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 3, 5, 10].find(s => s >= Math.max(0, ...rates.map(Math.abs))) ?? Math.max(...rates.map(Math.abs));
 
-/** Today only the time, otherwise with the date. */
-const moment = (ms, now) => clock(ms).slice(0, 5) === clock(now).slice(0, 5) && Math.abs(now - ms) < DAY ? clock(ms).slice(-5) : clock(ms);
-const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
+/* What the page works out by itself. A series is [[end, close], ...], oldest first: what a coin cost at the end of a minute, an hour or a day. */
+const CARRY = 10 * DAY;                                                    // so long may a price stand in for a missing one
 
-/* What an order says when its money goes into next week (autopilot/report.py). What is neither bought nor in this list is still being worked on. */
-const NEXT_WEEK = ["部分成交，其餘下週", "未成交", "移到下週", "併入下週"], CANCELLED = "已取消";
-const total = (orders, k) => orders.reduce((a, o) => a + Number(o[k] || 0), 0);
-
-/** The first sentence: is everything all right, and does he have to do something. The same answer as the first lines of the weekly mail. */
-function verdict(snap, now) {
-  const old = staleness(snap, now);
-  if (old) return { act: true, head: old[0], tell: old[1] };
-  const w = snap.week, id = w ? w.id : weekOf(Date.parse(snap.generated_at)), orders = w ? w.orders : [], say = (head, tell = "", act = false) => ({ act, head, tell });
-  const open = orders.filter(o => !o.done && !NEXT_WEEK.includes(o.status) && o.status !== CANCELLED), stuck = test => open.some(o => test(o.note || ""));
-  const key = stuck(n => n.includes("金鑰")), usdt = stuck(n => n.startsWith("USDT 不足"));
-  if (key || usdt)
-    return say(`要處理：${[key && "交易金鑰有問題", usdt && "USDT 不夠"].filter(Boolean).join("、")}`,
-      (key ? "金鑰的做法在另一封信。" : "") + (!usdt ? "" : stuck(n => n.includes("子帳戶可用")) ? "照信裡的金額，在 OKX App 從主帳戶轉到子帳戶。" : "請在 OKX 入金；錢在資金帳戶的話，先劃轉到交易帳戶。") + "處理好之後，連線時會自動補買。", true);
-  const asks = snap.asks ?? [];
-  if (asks.length)
-    return say(`要處理：${asks[0].subject}`, `${asks.length > 1 ? `還有${asks.slice(1).map(a => `「${a.subject}」`).join("、")}。` : ""}做法在 ${
-      clock(Date.parse(asks[0].at))} 的信裡。處理過的話，下次連線後這裡就會更新。`, true);
-  if (id !== weekOf(now)) return say("這週還沒有新的資料", `Mac 連上網路、跑完之後才會更新。${w ? `下面是 ${shortDay(id)} 那週的。` : ""}`);
-  if (!w) return say("這週沒有自動定投的紀錄");
-  if (w.status === "paused") return say("暫停中，這週不下單", "額度存進現金池。");
-  if (w.status === "missed") return say("這週程式沒有執行", "額度存進現金池。");
-  if (w.status !== "decided") return say("這週沒有自動下單");
-  const bought = total(orders, "filled"), did = `這週買了 ${money(bought)}\u00a0USDT`;
-  const rolls = orders.filter(o => !o.done && NEXT_WEEK.includes(o.status)).reduce((a, o) => a + Number(o.planned) - Number(o.filled || 0), 0);
-  if (open.length) return say(bought ? `${did}，還有 ${open.length} 筆沒買完` : `這週的 ${open.length} 筆還沒買到`, "程式會自己再試；要你處理的事，會另外寄信。");
-  if (rolls >= 1) return say(`${did}，沒買到的 ${money(rolls)} 併入下週`, "不用處理。");
-  if (orders.some(o => o.status === CANCELLED)) return say(did, "因為暫停沒送出的部分退回現金池。不用處理。");
-  if (Number(w.contribution ?? 1) === 0 && total(orders, "planned") < 1) return say("這週沒有新的錢，所以沒有買", "不用處理。");
-  return total(orders, "planned") ? say(`${did}，計畫的都買了`, "不用處理。") : say("這週沒有要買的", "不用處理。");
+/** What was held at a moment and what it had cost. Of the last weeks the file knows every change with its time, of the time before every day. */
+function heldAt(coin, at) {
+  const steps = coin.steps, find = (list, ok) => { let found = null; for (const p of list) if (ok(p)) found = p; else break; return found; };
+  const p = steps?.length && Date.parse(steps[0][0]) <= at ? find(steps, s => Date.parse(s[0]) <= at) : find(coin.points, s => s[0] <= dayOf(at));
+  return p ? { qty: Number(p[1]), cost: Number(p[2]) } : { qty: 0, cost: 0 };
 }
-
-/* What the page works out by itself. days: { pair: { "2026-12-23": close } }, hours: { pair: [[end, close], ...] }, both oldest first. */
-
-/** What was held at the end of a day: the last change up to it. */
-function held(points, day) {
-  let found = null;
-  for (const p of points) if (p[0] <= day) found = p; else break;
-  return found ? { qty: Number(found[1]), cost: Number(found[2]) } : { qty: 0, cost: 0 };
-}
-const CARRY = 10;                                                         // days a close may stand in for a missing one, as in ./dca review
-function closeOn(closes, day) {
-  for (let k = 0, t = Date.parse(day); k <= CARRY; k++, t -= DAY) { const c = closes[dayOf(t)]; if (c > 0) return c; }
-  return null;
-}
-/** Value against cost over time: one point per day, for the last week one per hour. A day on which a price of something held is not known
-    is left out together with everything before it: the line would show a loss that never happened. prices: { pair: price } of now, the same as in the
-    total above, so that both always agree. */
-function curve(timeline, days, hours, from, now, prices) {
-  const known = timeline.filter(c => c.pair && Object.keys(days[c.pair] || {}).length), missing = timeline.filter(c => !known.includes(c)).map(c => c.name);
-  if (!known.length) return { points: [], missing, start: null, cut: false };
-  const first = known.map(c => c.points[0][0]).sort()[0], last = known.map(c => Object.keys(days[c.pair]).at(-1)).sort().at(-1);
-  const sum = (day, px) => {
-    let cost = 0, value = 0;
-    for (const c of known) {
-      const h = held(c.points, day);
-      if (!h.qty) continue;
-      const p = px(c.pair);
-      if (!p) return null;
-      cost += h.cost;
-      value += h.qty * p;
-    }
-    return cost > 0 ? { cost, value } : null;
-  };
+/** Value and cost of everything together, at every moment for which there is a price. A moment at which a coin that was held has no price is left
+    out together with everything before it: the line would show a loss that never happened. prices: { pair: price } of now, the same as in the total above,
+    so that both always agree. */
+function worth(timeline, series, from, now, prices) {
+  const known = timeline.filter(c => c.pair && series[c.pair]?.length), missing = timeline.filter(c => !known.includes(c)).map(c => c.name);
+  const ends = [...new Set(known.flatMap(c => series[c.pair].map(p => p[0])))].filter(at => at < now).sort((a, b) => a - b), next = {}, last = {};
   let points = [], cut = false;
-  for (let t = Date.parse(first); t <= Date.parse(last); t += DAY) {
-    if (t + DAY > from) break;                                            // from here on every hour
-    const day = dayOf(t), s = sum(day, pair => closeOn(days[pair], day));
-    if (s) points.push({ at: t + DAY, ...s });
-    else if (known.some(c => held(c.points, day).qty)) { points = []; cut = true; }
-  }
-  const ends = [...new Set(known.flatMap(c => (hours[c.pair] || []).map(h => h[0])))].filter(at => at > from).sort((a, b) => a - b), seen = {};
-  for (const c of known) seen[c.pair] = Object.fromEntries((hours[c.pair] || []).map(h => [h[0], h[1]]));
-  const latest = {};
+  const sum = (held, px) => {
+    let cost = 0, value = 0;
+    for (const [c, h] of held) { const p = px(c.pair); if (!p) return null; cost += h.cost; value += h.qty * p; }
+    return held.length && cost > 0 ? { cost, value } : null;
+  };
   for (const at of ends) {
-    const day = dayOf(at - 1);
-    for (const c of known) latest[c.pair] = seen[c.pair][at] ?? latest[c.pair] ?? closeOn(days[c.pair], dayOf(Date.parse(day) - DAY));
-    const s = sum(day, pair => latest[pair]);
+    for (const c of known) {
+      const s = series[c.pair];
+      let i = next[c.pair] ?? 0;
+      while (i < s.length && s[i][0] <= at) last[c.pair] = s[i++];
+      next[c.pair] = i;
+    }
+    if (at < from) continue;
+    const held = known.map(c => [c, heldAt(c, at - 1)]).filter(([, h]) => h.qty);
+    const s = sum(held, pair => last[pair] && at - last[pair][0] <= CARRY ? last[pair][1] : null);
     if (s) points.push({ at, ...s });
+    else if (held.length) { points = []; cut = true; }
   }
-  const present = points.length ? sum(dayOf(now), pair => prices[pair]) : null;                                    // the end of the line is the total above
-  if (present) points = [...points.filter(p => p.at < now), { at: now, ...present }];
-  return { points, missing, start: points.length ? points[0].at : null, cut };
+  const present = sum(known.map(c => [c, heldAt(c, now)]).filter(([, h]) => h.qty), pair => prices[pair]);
+  if (present) points.push({ at: now, ...present });
+  return { points, missing, cut };
 }
 /** Not more points than a finger can tell apart; the first and the last always stay. */
 const thin = (points, n) => { const k = Math.ceil(points.length / n); return points.filter((_, i) => !i || (points.length - 1 - i) % k === 0); };
-
-/** The price of now against the average of the last full weeks (each week's last close, Monday to Sunday), as the program looks at the trend. */
-function against(closes, weeks, price, now) {
-  const days = Object.keys(closes), sunday = Date.parse(weekOf(now)) - DAY, got = [];
-  for (let k = 0; k < weeks; k++) {
-    let c = null;
-    for (let d = 0; d < 7 && !c; d++) c = closes[dayOf(sunday - (7 * k + d) * DAY)] || null;
-    if (!c) return null;
-    got.push(c);
-  }
-  const mean = got.reduce((a, c) => a + c, 0) / weeks;
-  return days.length && price ? { mean, off: price / mean - 1 } : null;
+/** Purchases of one coin as [{ at, qty, usdt, price }]. A file of an older version has none: then every day on which there was more and it had cost more. */
+function purchases(coin) {
+  const list = coin.buys ? coin.buys.map(([t, q, u]) => ({ at: Date.parse(t), qty: Number(q), usdt: Number(u) }))
+    : coin.points.map(([day, q, u], i) => ({ at: Date.parse(day) + DAY / 2, qty: q - (coin.points[i - 1]?.[1] ?? 0), usdt: u - (coin.points[i - 1]?.[2] ?? 0) }));
+  return list.filter(b => b.qty > 0 && b.usdt > 0).map(b => ({ ...b, price: b.usdt / b.qty }));
+}
+/** The price at a moment, or null: for "24 hours ago". */
+function priceAt(series, at) {
+  let found = null;
+  for (const p of series ?? []) if (p[0] <= at) found = p; else break;
+  return found && at - found[0] <= CARRY ? found[1] : null;
 }
 
 /** Believable? The rate by the limits of marketdata.py. A price that is not a third to three times the last known one needs a second witness. */
@@ -461,7 +390,7 @@ function put(node, attrs, kids) {
 }
 const el = (tag, attrs = {}, ...kids) => put(document.createElement(tag), attrs, kids);
 const draw = (tag, attrs = {}, ...kids) => put(document.createElementNS(SVG, tag), attrs, kids);
-const voice = text => el("span", { class: "voice" }, text), soft = (...kids) => el("span", { class: "soft" }, ...kids);
+const soft = (...kids) => el("span", { class: "soft" }, ...kids);
 const key = (act, attrs, ...kids) => el("button", { type: "button", "data-do": act, ...attrs }, ...kids);
 
 /** Makes `was` look like `is` and leaves alone what is the same: new prices move nothing, close nothing and take no focus away. */
@@ -475,199 +404,214 @@ function morph(was, is) {
   now.forEach((n, i) => i < old.length ? morph(old[i], n) : was.append(n));
   old.slice(now.length).forEach(n => n.remove());
 }
-
-/** What is left and what is right of the red line. */
-const row = (cls, left, right, ...more) => el("div", { class: `row halves ${cls}` }, el("div", {}, ...left), el("div", {}, ...right), ...more);
-const heads = (id, title, left, right) => row("ruled heads", [el("h2", { id }, title), el("b", { class: "soft" }, left)], [soft(right)]);
-/** From the red line: how much more (right) or less (left) it is worth than what was put in. part: -1..1 of the scale, free: room to leave at the end. */
-function bar(part, free = "0px") {
-  if (!part) return null;
-  const line = el("i", { class: `bar ${part < 0 ? "left" : "right"}`, "aria-hidden": "true" });
-  line.style.width = `calc((50% - ${free}) * ${Math.min(1, Math.abs(part))})`;
-  line.style[part < 0 ? "right" : "left"] = "50%";
-  return line;
-}
-const gainWord = x => x === null ? "損益" : Math.abs(x) < 0.005 ? "持平" : x > 0 ? "獲利" : "虧損";
-const facts = pairs => el("dl", {}, ...pairs.map(([label, text]) => {
-  const dd = el("dd", { class: text.length > 12 ? "long" : null }, text);                                   // billions of a very cheap coin
-  if (text.length > 12) dd.style.setProperty("--n", text.length);
-  return el("div", {}, el("dt", {}, label), dd);
-}));
+const num = (text, cls = "") => { const n = el("span", { class: `n ${cls}`.trim() }, text); if (text.length > 10) n.style.setProperty("--n", text.length); return n; };
+const F0 = digits(0);
+/** Colour of an amount and of a share: what is written as zero has none. */
+const sign = (x, least = 0.005) => x === null || Math.abs(x) < least ? "" : x > 0 ? "up" : "down", tone = x => sign(x, 0.0005);
+/** Dollars. Prices of cheap coins need more places than amounts. */
+const usd = x => x === null ? NONE : x < 0 ? "−$" + money(-x) : "$" + money(x), usdPlus = x => x === null ? NONE : change(x).replace(/^([+−]?)/, "$1$$");
+const usdPrice = x => x === null ? NONE : "$" + price(x);
+/** Taiwan dollars, whole. A single coin may cost less than one. */
+const nt = (b, x) => x === null || !b.rate ? "" : written(x * b.rate.value, F0, "").replace(/^(−?)/, "$1NT$$"), ntPlus = (b, x) => x === null || !b.rate ? "" : written(x * b.rate.value, F0, "+").replace(/^([+−]?)/, "$1NT$$");
+const ntPrice = (b, x) => x === null || !b.rate ? "" : "NT$" + price(x * b.rate.value);
 
 /* ---------------------------------------------------------------- the open board. b holds everything that is known; it is gone when locked */
-const F0 = digits(0);
-/** Amounts in the unit he chose. Taiwan dollars are whole. */
-const amount = (b, x) => x === null || !b.twd ? money(x) : written(x * b.rate.value, F0, "");
-const plus = (b, x) => x === null || !b.twd ? change(x) : written(x * b.rate.value, F0, "+");
-const each = (b, x) => x === null || !b.twd ? price(x) : price(x * b.rate.value);
+//        name, how long, bar of OKX, its length, minutes at Kraken
+const RANGES = [["1 時", 36e5, "1m", 6e4, 1], ["1 天", DAY, "5m", 3e5, 5], ["1 週", 7 * DAY, "1H", 36e5, 60], ["1 月", 31 * DAY, "4H", 4 * 36e5, 240], ["1 年", 366 * DAY, "1Dutc", DAY, 1440], ["全部", Infinity, "1Dutc", DAY, 1440]];
+const spanOf = b => RANGES[b.range][1], SHORT = 2;                             // the first two ranges also show the prices heard since the page was opened
 
-function sayPart(b) {
-  const first = verdict(b.snap, b.now), box = ({ act, head, tell }) => el("div", { class: act ? "say act" : "say", role: act ? "alert" : null }, el("p", {}, head), tell ? el("p", {}, tell) : null);
-  const left = b.snap.chain.flatMap((c, i) => {
-    const gone = (b.wallet[i]?.moves || []).filter(m => m.gone).map(m => `${m.name}\u00a0${quantity(m.diff)}`);
-    return gone.length ? [box({ act: true, head: `${c.label} 錢包少了 ${gone.join("、")}`,
-      tell: `和 ${clock(Date.parse(b.snap.wallets[i].at))} 記下的比。是你自己轉出或換掉的，就不用處理；不是的話，請馬上打開錢包檢查。` })] : [];
+/** Every coin of the plan and of the wallets by a name of its own; what lies in a wallet has the name of the wallet in front. */
+function things(b) {
+  const v = b.v, list = v.rows.map(r => ({ id: r.name, ...r, key: r.pair, coin: b.snap.timeline.find(c => c.name === r.name) }));
+  b.snap.wallets.forEach((w, i) => {
+    const look = b.wallet[i], items = look?.moves ? look.moves.map(m => ({ ...w.items.find(x => x.name === m.name), ...m })) : w.items;
+    for (const it of items) {
+      const u = b.snap.chain[i]?.units.find(x => x.name === it.name), heard = b.live[it.pair] || b.others[it.name], px = heard ? heard.price : it.price ? Number(it.price) : null;
+      list.push({ id: `${w.label} ${it.name}`, name: it.name, wallet: w.label, qty: it.qty, px, live: Boolean(heard), value: px === null ? null : Number(it.qty) * px, cost: null, gain: null, rate: null, key: it.pair || (u?.kraken && `kraken:${u.kraken}`), moved: it.more || it.less ? it : null });
+    }
   });
-  return el("div", { class: "says" }, ...left, box(first), b.snap.positions.length ? null : el("p", {}, "帳本裡還沒有成交紀錄。買到第一筆之後，這裡會列出投入多少、現在值多少。"));
+  return list;
+}
+/** Series of a range, with what was heard since. */
+const seriesOf = (b, range, key) => [...(b.bars[range]?.[key] ?? []), ...(range < SHORT ? b.heard.filter(h => h.px[key] && h.at > (b.bars[range]?.[key]?.at(-1)?.[0] ?? Infinity)).map(h => [h.at, h.px[key]]) : [])];
+/** How a price has changed in 24 hours. */
+function dayChange(b, t) {
+  const was = b.live[t.key]?.open ?? priceAt(b.bars[2]?.[t.key], b.now - DAY);
+  return t.px !== null && was ? t.px / was - 1 : null;
 }
 
-function sumPart(b, v, scale) {
-  if (!v.rows.length) return null;
-  const now = v.value === null ? el("span", { class: "none" }, "沒有價格，算不出來") : el("span", {}, amount(b, v.value));
-  const big = row("total", [voice("投入 "), el("span", {}, amount(b, v.cost))], [voice("現在值 "), now]);
-  big.style.setProperty("--n", Math.max(9, amount(b, v.cost).length, v.value === null ? 0 : amount(b, v.value).length));
-  const units = key("unit", { class: "unit", "aria-label": `金額單位是${b.twd ? "台幣，換成 USDT" : " USDT，換成台幣"}` }, el(b.twd ? "span" : "b", {}, "USDT"), el(b.twd ? "b" : "span", {}, "台幣"));
-  const times = Object.values(b.live).map(t => t.at), unlive = v.rows.filter(r => r.pair && !r.live), old = moment(Date.parse(b.snap.generated_at), b.now);
-  const names = odd => unlive.filter(r => b.odd.includes(r.pair) === odd).map(r => r.name).join("、");
-  const special = b.reading ? ["正在讀 OKX 現價"] : b.failed ? ["讀不到 OKX 現價"] : [!b.odd.length && !times.length ? "" : names(false) && `${names(false)} 讀不到現價，用上次價格`, names(true) && `${names(true)} 的現價不合理，用上次價格`];
-  const since = v.rows.filter(r => r.since !== null).reduce((a, r) => a + r.since, 0), synced = b.snap.last_full_sync && Date.parse(b.snap.last_full_sync);
-  const note = text => el("p", {}, text);
-  return el("section", { class: "sum", "aria-label": "投入和現在的市值" },
-    row("heads money", [el("span", { class: "soft", "aria-hidden": "true" }, "投入")], [el("span", { class: "soft", "aria-hidden": "true" }, "現在值"), units]), big,
-    row("ruled gain", [], v.gain === null ? [] : [voice(`${gainWord(v.gain)} `), el("span", {}, plus(b, v.gain)), el("span", {}, percent(v.rate))], bar(v.rate === null ? 0 : v.rate / scale)),
-    row("soft fresh times", [synced ? `${ago(b.now - synced)}的持有量` : "還沒有完整同步過", b.twd && note(`匯率 ${F2.format(b.rate.value)}，${b.rate.when}`), !b.twd && b.noRate && note("讀不到匯率")],
-      b.pairs.length ? [times.length ? `OKX 現價 ${moment(Math.min(...times), b.now)}` : `上次價格 ${old}`, key("refresh", { "aria-label": "更新現價" }, "更新"),
-        ...special.map(s => s && note(s)), v.unpriced.length && v.value !== null && note(`${v.unpriced.join("、")} 沒有價格，沒算在裡面。`), times.length > 0 && note(`${old} 至今 ${plus(b, since)}`)] : []));
+/** What the screen shows: the line, what was paid, the marks, and the words around it. */
+function subject(b) {
+  const t = b.things.find(x => x.id === b.view), from = b.now - spanOf(b), v = b.v;
+  if (!t) {
+    const prices = Object.fromEntries(v.rows.filter(r => r.pair && r.px).map(r => [r.pair, r.px]));
+    const w = b.bars[b.range] ? worth(b.snap.timeline, Object.fromEntries(b.snap.timeline.filter(c => c.pair).map(c => [c.pair, seriesOf(b, b.range, c.pair)])), from, b.now, prices) : null;
+    const buys = b.snap.timeline.flatMap(c => purchases(c).map(x => x.at));
+    return { points: (w?.points ?? []).map(p => ({ at: p.at, v: p.value, base: p.cost })), marks: buys, missing: w?.missing ?? [], cut: w?.cut, loading: !b.bars[b.range], write: usd, base: "投入" };
+  }
+  const list = seriesOf(b, b.range, t.key).filter(p => p[0] >= from), known = b.bars[b.range] && (b.bars[b.range][t.key] || !t.key || b.tried[b.range]);
+  const base = at => { const h = t.coin && heldAt(t.coin, at - 1); return h?.qty ? h.cost / h.qty : null; };
+  const points = list.map(([at, x]) => ({ at, v: x, base: base(at) }));
+  if (t.px !== null && points.length) points.push({ at: b.now, v: t.px, base: base(b.now) });
+  return { points, marks: t.coin ? purchases(t.coin) : [], missing: [], loading: !known, write: usdPrice, base: "均價" };
 }
 
-function weekPart(b) {
-  const w = b.snap.week, id = w && w.id;
-  if (!w || w.status !== "decided" || !w.orders.length) return null;                       // the first sentence has said it
-  const box = el("section", { "aria-labelledby": "week" }, heads("week", id === weekOf(b.now) ? "這週" : `${shortDay(id)} 那週`, "要買", "買到"));
-  box.append(el("ul", { class: "orders" }, ...w.orders.map(o => {
-    const why = o.done ? "" : o.note || "";
-    return el("li", {}, row("ruled", [el("strong", {}, o.name), voice(" 要買 "), el("b", {}, amount(b, Number(o.planned)))],
-      [o.done || why ? "" : soft(o.status), voice(" 買到 "), el("b", {}, amount(b, Number(o.filled || 0)))], why ? el("p", { class: "remark" }, why) : null));
-  })));
-  const t = b.snap.trend, now = t && b.live[t.pair], off = now && b.days?.[t.pair] ? against(b.days[t.pair], t.weeks, now.price, b.now) : null;
-  const decided = w.zone && w.trend && w.tier && w.share !== null && w.contribution !== null;
-  if (decided || off) box.append(el("p", { class: "soft across" },
-    decided ? `${shortDay(id)} 的決策：估值${w.zone}、趨勢${w.trend}，${w.tier}檔，${
-      Number(w.contribution) ? `買額度 ${amount(b, Number(w.contribution))} 的 ${Math.round(Number(w.share) * 100)}%` : "這週沒有新的錢"}。` : "",
-    off ? `${t.name} 現在比 ${t.weeks} 週均線${off.off < 0 ? "低" : "高"} ${F1.format(Math.abs(off.off) * 100)}%。` : ""));
+const stamp = (b, at) => { const c = clock(at), today = c.slice(0, 5) === clock(b.now).slice(0, 5); return b.now - at < 1000 ? "現在" : RANGES[b.range][3] === DAY ? `${dayOf(at - 1).slice(0, 4)}/${shortDay(dayOf(at - 1))}` : today ? c.slice(-5) : `${Number(c.slice(0, 2))}/${Number(c.slice(3, 5))} ${c.slice(-5)}`; };
+
+/** The curve, from edge to edge. The amber line is what he paid; when it lies far away, a word at the edge says where, instead of pressing the curve flat. */
+function plot(b, s) {
+  const W = b.width, em = b.em, H = Math.round(Math.min(Math.max(15 * em, innerHeight * (b.wide ? .52 : .36)), b.wide ? 34 * em : 23 * em)), box = el("div", { class: "plot" });
+  const points = b.points = thin(s.points, 260), last = points.length - 1;
+  if (last < 1) { box.classList.add("wait"); box.style.height = `${H}px`; box.append(el("p", {}, s.loading ? "正在讀價格" : "讀不到這段時間的價格")); return box; }
+  const foot = em * 1.6, top = em * 1.1, values = points.map(p => p.v), low = Math.min(...values), high = Math.max(...values), paid = points.map(p => p.base).filter(x => x !== null);
+  const all = [low, high, ...paid], fits = paid.length && (high - low) >= .28 * (Math.max(...all) - Math.min(...all)), lo0 = fits ? Math.min(...all) : low, hi0 = fits ? Math.max(...all) : high;
+  const air = (hi0 - lo0 || hi0 * .01 || 1) * .07, lo = lo0 - air, hi = hi0 + air, from = points[0].at, span = points[last].at - from || 1, right = 14;
+  const x = at => (W - right) * (at - from) / span, y = v => top + (H - top - foot) * (1 - (v - lo) / (hi - lo)), at = b.chosen === null ? last : Math.min(b.chosen, last), p = points[at];
+  const path = "M" + points.map(q => `${x(q.at).toFixed(1)} ${y(q.v).toFixed(1)}`).join("L"), end = points[last], state = sign(end.v - (end.base ?? points[0].v), 1e-15);
+  const svg = draw("svg", { viewBox: `0 0 ${W} ${H}`, height: H, "aria-hidden": "true" }), side = em * 1.15;
+  svg.append(draw("defs", {}, draw("linearGradient", { id: "fade", x1: 0, x2: 0, y1: 0, y2: 1, class: `under ${state || "up"}` }, draw("stop", { offset: 0 }), draw("stop", { offset: 1 }))));
+  for (const n of ticks(lo, hi, 4)) if (y(n) > top + em * .5 && y(n) < H - foot - em * .3) svg.append(draw("line", { class: "grid", x1: 0, x2: W, y1: y(n), y2: y(n) }), draw("text", { class: "tick", x: W - side * .5, y: y(n) - 4, "text-anchor": "end" }, "$" + (n >= 1000 ? F0.format(n) : n >= 1 ? digits(Number.isInteger(n) ? 0 : 2).format(n) : price(n))));
+  svg.append(draw("path", { d: `${path}V${H - foot}H0Z`, fill: "url(#fade)" }));
+  if (fits) {
+    let d = "", was = null;
+    for (const q of points) { if (q.base !== null) d += was === null ? `M${x(q.at).toFixed(1)} ${y(q.base).toFixed(1)}` : `H${x(q.at).toFixed(1)}V${y(q.base).toFixed(1)}`; was = q.base; }
+    svg.append(draw("path", { class: "base", d }));
+    const far = points.filter(q => q.base !== null && x(q.at) > side && x(q.at) < W * .72).reduce((a, q) => !a || Math.abs(y(q.v) - y(q.base)) > Math.abs(y(a.v) - y(a.base)) ? q : a, null);          // where there is room for a word
+    if (far) svg.append(draw("text", { class: "edge", x: x(far.at), y: Math.min(H - foot - 5, Math.max(top + 4, y(far.base) + (y(far.v) > y(far.base) ? -8 : 17))) }, s.base));
+  } else if (paid.length) {
+    const above = paid.at(-1) > high;
+    svg.append(draw("text", { class: "edge", x: side, y: above ? em * .85 : H - foot - 6 }, `${s.base} ${s.write(paid.at(-1))} 在${above ? "上面" : "下面"}`));
+  }
+  svg.append(draw("path", { class: "halo", d: path }), draw("path", { class: "trace", d: path }));
+  let before = -99;
+  for (const m of s.marks) {
+    const t = m.at ?? m;
+    if (t < from || t > end.at) continue;
+    const near = points.reduce((a, q) => Math.abs(q.at - t) < Math.abs(a.at - t) ? q : a), mx = x(t);
+    if (mx - before < 9 && !m.price) continue;
+    before = mx;
+    svg.append(draw("circle", { class: "bought", r: 3.6, cx: mx, cy: y(m.price ? Math.min(hi, Math.max(lo, m.price)) : near.v) }));
+  }
+  if (at !== last) svg.append(draw("line", { class: "cross", x1: x(p.at), x2: x(p.at), y1: top * .6, y2: H - foot }));
+  else svg.append(draw("circle", { class: "ring", r: 4, cx: x(p.at), cy: y(p.v) }));
+  svg.append(draw("circle", { class: "head", r: 4, cx: x(p.at), cy: y(p.v) }));
+  const mid = points.reduce((a, q) => Math.abs(q.at - from - span / 2) < Math.abs(a.at - from - span / 2) ? q : a);
+  svg.append(draw("text", { class: "tick", x: side, y: H - 5 }, stamp(b, from)), draw("text", { class: "tick", x: x(mid.at), y: H - 5, "text-anchor": "middle" }, stamp(b, mid.at)), draw("text", { class: "tick", x: W - side, y: H - 5, "text-anchor": "end" }, "現在"));
+  box.append(svg, el("input", { type: "range", min: 0, max: last, value: at, "aria-label": "選一個時間", "aria-valuetext": `${stamp(b, p.at)}，${s.write(p.v)}${p.base === null ? "" : `，${s.base} ${s.write(p.base)}`}` }));
   return box;
 }
 
-/** One line per coin. A tap opens the rest. */
-function coinsPart(b, v, scale) {
-  if (!v.rows.length) return null;
-  const some = Object.keys(b.live).length > 0, box = el("section", { class: "coins", "aria-labelledby": "coins" }, heads("coins", "各標的", "投入", "現在值"));
-  for (const r of v.rows) {
-    const line = row("ruled", [el("strong", {}, r.name), voice(" 投入 "), el("b", {}, amount(b, r.cost))],
-      [voice(" 報酬率 "), soft(percent(r.rate)), voice(" 現在值 "), el("b", {}, amount(b, r.value))],
-      some && r.pair && !r.live ? el("p", { class: "remark" }, "上次價格") : null, bar(r.rate === null ? 0 : r.rate / scale));
-    box.append(el("details", {}, el("summary", {}, line), row("ruled inside", [facts([["數量", quantity(r.qty)], ["均價", each(b, r.avg === null ? null : Number(r.avg))]])],
-      [facts([[r.live ? "現價" : "上次價格", each(b, r.px)], [gainWord(r.gain), plus(b, r.gain)], ...(r.since === null ? [] : [[`${moment(Date.parse(b.snap.generated_at), b.now)} 至今`, plus(b, r.since)]])])])));
+const cell = (label, ...lines) => el("div", {}, el("dt", {}, label), ...lines.filter(Boolean).map(x => el("dd", {}, x)));
+/** A large number with small cents. */
+function big(text) {
+  const [, whole, part] = text.match(/^(.*?)(\.\d+)?$/), n = el("p", { class: "n big" }, whole, part && whole.length > 4 ? el("small", {}, part) : part);
+  n.style.setProperty("--n", Math.max(8, text.length));
+  return n;
+}
+
+function screenPart(b) {
+  const s = subject(b), t = b.things.find(x => x.id === b.view), v = b.v, chart = plot(b, s), last = b.points.length - 1, picked = b.chosen !== null && b.chosen < last && last > 0 ? b.points[b.chosen] : null, first = b.points[0];
+  const times = Object.values(b.live).map(x => x.at), on = times.length > 0 && b.now - Math.max(...times) < 9e4;
+  const box = el("section", { class: "screen", "aria-label": t ? t.name : "全部" });
+  box.append(el("div", { class: "bar" }, t ? key("show ", { "aria-label": "回到全部" }, "‹ 全部") : el("h1", {}, b.snap.demo ? "定投看板，示範資料" : "定投看板"), t && el("h1", {}, t.wallet ? `${t.name}（${t.wallet}）` : t.name),
+    el("p", { class: on ? "live on" : "live" }, el("i"), el("span", { class: "n" }, on ? clock(b.now).slice(-5) + ":" + pad(new Date(b.now).getUTCSeconds()) : b.reading ? "讀取中" : "沒有現價"))));
+  const value = picked ? picked.v : t ? t.px : v.value, base = picked ? picked.base : t ? (t.cost !== null && Number(t.qty) ? t.cost / Number(t.qty) : null) : v.cost, gain = value === null || base === null ? null : value - base, rate = gain === null || !base ? null : value / base - 1;
+  box.append(el("div", { "aria-live": "off" }, big(value === null ? NONE : t ? usdPrice(value) : usd(value)), el("p", { class: "n twd" }, t ? ntPrice(b, value) : nt(b, value))));
+  const when = picked ? soft(stamp(b, picked.at)) : null, name = RANGES[b.range][0];
+  if (t) {
+    const moved = last > 0 && !picked ? value / first.v - 1 : null;
+    box.append(el("p", { class: "says" }, when, moved !== null && el("span", {}, soft(`${name} `), num(percent(moved), tone(moved))), rate !== null && el("span", {}, soft("比均價 "), num(percent(rate), tone(rate)))));
+  } else {
+    const then = last > 0 && !picked && gain !== null && first.base !== null ? gain - (first.v - first.base) : null;          // money that he put in meanwhile is no gain
+    box.append(el("p", { class: "says" }, ...(picked ? [when, soft("投入 "), num(usd(base), "paid"), num(`${usdPlus(gain)} ${percent(rate)}`, sign(gain))]
+      : b.range === RANGES.length - 1 && first ? [soft(`從 ${dayOf(first.at - 1).replaceAll("-", "/")} 第一筆買進到現在`)] : then === null ? [] : [soft(name), num(usdPlus(then), sign(then)), num(ntPlus(b, then), sign(then))])));
   }
+  box.append(chart, el("div", { class: "ranges", role: "group", "aria-label": "看多長的時間" }, ...RANGES.map(([label], i) => key(`range ${i}`, { "aria-pressed": String(i === b.range) }, label))));
+  if (s.missing.length) box.append(el("p", { class: "soft" }, `曲線不含 ${s.missing.join("、")}：讀不到它過去的價格。`));
+  const facts = el("dl", { class: t && t.cost !== null ? "facts six" : "facts" });
+  if (!t) facts.append(cell("投入", num(usd(v.cost), "paid"), num(nt(b, v.cost))), cell("賺賠", num(usdPlus(v.gain), sign(v.gain)), el("span", {}, num(ntPlus(b, v.gain)), " ", num(percent(v.rate), sign(v.gain)))),
+    b.everything > (v.value ?? 0) + 1 ? el("div", { class: "whole" }, el("dt", {}, "加上錢包和 USDT"), el("dd", {}, num(usd(b.everything)), " ", soft(num(nt(b, b.everything))))) : "");
+  else facts.append(cell("現在值", num(usd(t.value)), num(nt(b, t.value))), cell("數量", num(quantity(t.qty)), t.wallet ? soft(`在 ${t.wallet}`) : v.value ? soft(`占定投的 ${F0.format(100 * t.value / v.value)}%`) : null),
+    ...(t.cost === null ? [] : [cell("投入", num(usd(t.cost), "paid"), num(nt(b, t.cost))), cell("賺賠", num(usdPlus(t.gain), sign(t.gain)), num(ntPlus(b, t.gain))), cell("買進均價", num(usdPrice(t.avg === null ? null : Number(t.avg)), "paid"), num(ntPrice(b, t.avg === null ? null : Number(t.avg)))),
+      cell("現價比均價", num(percent(t.rate), tone(t.rate)), num(t.avg === null || t.px === null ? "" : `差 ${usdPrice(Math.abs(t.px - Number(t.avg)))}`))]));
+  box.append(facts);
+  return box;
+}
+
+/** A line without numbers: how the last seven days went. */
+function spark(b, t) {
+  const s = thin((b.bars[2]?.[t.key] ?? []).filter(p => p[0] >= b.now - 7 * DAY), 56);
+  if (s.length < 2) return el("span", { class: "mid" });
+  const lo = Math.min(...s.map(p => p[1])), hi = Math.max(...s.map(p => p[1])), from = s[0][0], span = s.at(-1)[0] - from;
+  return el("span", { class: "mid" }, draw("svg", { class: "spark", viewBox: "0 0 100 32", preserveAspectRatio: "none", "aria-hidden": "true" },
+    draw("path", { d: "M" + s.map(p => `${(100 * (p[0] - from) / span).toFixed(1)} ${(30 - 28 * (p[1] - lo) / (hi - lo || 1)).toFixed(1)}`).join("L") })));
+}
+/** Colours a price for a second when it has changed. Two names of the same animation, so that it starts again every time. */
+function flash(b, t) {
+  const f = b.flash[t.key];
+  return f && t.live ? `flash-${f.n % 2 ? "a" : "b"}${f.up ? "" : " fell"}` : "";
+}
+function coinRow(b, t, most) {
+  const day = dayChange(b, t), share = t.gain === null ? 0 : Math.abs(t.gain) / most;
+  const strip = t.gain === null ? null : el("span", { class: "gain" }, share > 0 && el("i", { class: sign(t.gain) || "up", "aria-hidden": "true" }), el("span", { class: `n ${sign(t.gain) || "up"}` }, `${usdPlus(t.gain)}  ${percent(t.rate)}`));
+  if (strip && share > 0) strip.firstChild.style.width = `${(50 * share).toFixed(1)}%`;
+  return key(`show ${t.id}`, { class: "coin", "aria-pressed": String(b.view === t.id) },
+    el("span", {}, el("b", {}, t.name), el("small", { class: `n ${flash(b, t)}`.trim() }, usdPrice(t.px)), day === null ? null : el("small", { class: `n ${tone(day)}`.trim() }, percent(day))), spark(b, t),
+    el("span", { class: "right" }, num(usd(t.value)), el("small", { class: "n" }, nt(b, t.value))), strip);
+}
+
+function listPart(b) {
+  const mine = b.things.filter(t => !t.wallet).sort((x, y) => (y.gain ?? -Infinity) - (x.gain ?? -Infinity)), known = mine.filter(t => t.gain !== null), most = Math.max(1e-9, ...known.map(t => Math.abs(t.gain)));
+  if (!mine.length) return el("section", { class: "list" }, el("p", {}, "帳本裡還沒有成交紀錄。買到第一筆之後，這裡會列出每個標的。"));
+  const best = known[0], worst = known.at(-1), box = el("section", { class: "list", "aria-labelledby": "coins" }, el("header", {}, el("h2", { id: "coins" }, "誰賺最多"), soft("點一下看走勢")));
+  if (known.length > 1) box.append(el("p", {}, best.gain > 0 ? `${best.name} 賺最多` : `目前每一個都低於成本，${best.name} 賠最少`, "，", worst.gain < 0 ? `${worst.name} 賠最多。` : `${worst.name} 賺最少。`));
+  box.append(...mine.map(t => coinRow(b, t, most)));
   const done = Number(b.snap.realized);
-  if (/[1-9]/.test(F2.format(done))) box.append(row("ruled settled", ["已實現損益"], [soft("沒算在上面"), el("b", {}, plus(b, done))]));
-  box.append(el("p", { class: "soft across" }, "粗線和綠色從紅線往左，比投入少；往右，比投入多。"));
+  if (/[1-9]/.test(F2.format(done))) box.append(el("div", { class: "sum" }, el("span", {}, "已經賣掉的賺賠", el("small", {}, "沒算在上面")), el("span", { class: "right" }, num(usdPlus(done), sign(done)), el("small", { class: "n" }, ntPlus(b, done)))));
   return box;
 }
 
-const RANGES = [["1 個月", 31], ["3 個月", 92], ["1 年", 366], ["全部", Infinity]];
-/** The red line of the page, laid on its side: what was put in over time, in red as everywhere, and what it was worth, in ink. */
-function curvePart(b) {
-  const box = el("section", { class: "curve", "aria-labelledby": "curve" }), all = b.curve;
-  if (!b.snap.timeline.length) return null;
-  const tell = text => box.append(el("p", { class: "soft across" }, text));
-  if (!all || all.points.length < 2) {
-    box.append(heads("curve", "變化", "投入", "那時值"));
-    tell(all ? "讀不到過去的價格，現在畫不出曲線。" : "正在讀過去的價格");
-    return box;
-  }
-  const points = b.points = thin(all.points.filter(p => p.at >= b.now - b.range * DAY), 170), last = points.length - 1, at = b.chosen === null ? last : Math.min(b.chosen, last), p = points[at];
-  const mark = cls => draw("svg", { viewBox: "0 0 20 12", "aria-hidden": "true", class: "mark" }, draw("line", { class: cls, x1: 1, x2: 19, y1: 6, y2: 6 })), rate = p.value / p.cost - 1;
-  const when = p.at === b.now ? `現在${all.missing.length ? `，不含 ${all.missing.join("、")}` : ""}` : p.at % DAY ? clock(p.at).slice(0, 5) === clock(b.now).slice(0, 5) ? clock(p.at).slice(-5) : `${shortDay(new Date(p.at + 8 * 36e5).toISOString())} ${clock(p.at).slice(-5)}` : shortDay(dayOf(p.at - 1));
-  box.append(row("ruled heads", [el("h2", { id: "curve" }, "變化"), el("b", { class: "soft" }, mark("cost"), "投入")], [soft(mark("value"), "那時值")]),
-    row("reading", [soft(when), el("b", {}, amount(b, p.cost))], [soft(percent(rate)), el("b", {}, amount(b, p.value))]));
-  const W = b.width, em = b.em, H = Math.round(Math.min(15 * em, Math.max(9 * em, W * 0.5))), top = em * 0.5, foot = em * 1.4, factor = b.twd ? b.rate.value : 1;
-  const nums = points.flatMap(q => [q.cost, q.value]).map(x => x * factor), min = Math.min(...nums), max = Math.max(...nums), air = (max - min || max || 1) * 0.08, lo = Math.max(0, min - air), hi = max + air;
-  const marks = ticks(lo, hi, 3), whole = marks.every(Number.isInteger) ? F0 : F2, room = em * 0.72 * 0.62 * Math.max(...marks.map(n => whole.format(n).length)) + 6;
-  const left = room < W * 0.35 ? room : 1, from = points[0].at, span = points[last].at - from || 1, x = t => left + (W - 5 - left) * (t - from) / span;            // very large text: no labels, the line above has the numbers
-  const y = n => top + (H - top - foot) * (1 - (n * factor - lo) / (hi - lo));
-  const spots = k => points.map(q => [x(q.at).toFixed(1), y(q[k]).toFixed(1)]), costs = spots("cost");
-  const worth = "M" + spots("value").join("L"), stairs = `M${costs[0]}` + costs.slice(1).map(([a, c]) => `H${a}V${c}`).join("");              // money goes in at once, not little by little
-  const back = costs.slice(1).reverse().map(([a, c], i) => `L${a} ${c}V${costs[last - 1 - i][1]}`).join("") + `L${costs[0]}`;
-  const svg = draw("svg", { class: "plot", viewBox: `0 0 ${W} ${H}`, height: H, "aria-hidden": "true" });
-  svg.append(draw("path", { class: "between", d: `${worth}${back}Z` }));
-  for (const n of marks) svg.append(draw("line", { class: "grid", x1: left, x2: W, y1: y(n / factor), y2: y(n / factor) }), left > 1 ? draw("text", { class: "tick", x: 0, y: y(n / factor), dy: ".35em" }, whole.format(n)) : "");
-  svg.append(draw("path", { class: "cost", d: stairs }), draw("path", { class: "value", d: worth }));
-  if (at !== last) svg.append(draw("line", { class: "cross", x1: x(p.at), x2: x(p.at), y1: top, y2: H - foot }));
-  svg.append(draw("circle", { class: "dot on-cost", r: 4, cx: x(p.at), cy: y(p.cost) }), draw("circle", { class: "dot on-value", r: 4, cx: x(p.at), cy: y(p.value) }));
-  const day = t => span > 300 * DAY ? `${dayOf(t).slice(0, 4)}/${Number(dayOf(t).slice(5, 7))}` : shortDay(dayOf(t));
-  svg.append(draw("text", { class: "tick", x: left, y: H - 2 }, day(from - 1)), draw("text", { class: "tick", x: W, y: H - 2, "text-anchor": "end" }, p.at === b.now ? "現在" : day(points[last].at - 1)));
-  box.append(el("div", { class: "drawing" }, svg, el("input", { type: "range", min: 0, max: last, value: at, "aria-label": "選一天看投入和那時的市值",
-    "aria-valuetext": `${when}，投入 ${amount(b, p.cost)}，值 ${amount(b, p.value)}，${percent(rate)}` })));
-  const reachable = RANGES.filter(([, n], i) => n === Infinity || b.now - all.points[0].at > (RANGES[i - 1]?.[1] ?? 7) * DAY);
-  if (reachable.length > 1) box.append(el("div", { class: "ranges", role: "group", "aria-label": "看多長的時間" }, ...reachable.map(([name, n]) => key(`range ${n}`, { "aria-pressed": String(n === b.range) }, name))));
-  const notes = [all.missing.length && `不含 ${all.missing.join("、")}：OKX 沒有它過去的價格。`, all.cut && b.range > (b.now - all.points[0].at) / DAY && `${dayOf(all.points[0].at)} 之前有標的在 OKX 沒有價格，所以從這天畫起。`, b.twd && "過去的金額也用現在的匯率換算。"].filter(Boolean);
-  if (notes.length) tell(notes.join(""));
-  return box;
-}
-
-const FIRST = 5;
-/** One line per week as the ledger wrote it down, the newest first. */
-function weeksPart(b) {
-  if (!b.snap.history.length) return null;
-  const weeks = b.snap.history.map(h => ({ week: h.week, cost: Number(h.cost), value: Number(h.value) })).reverse();
-  for (const w of weeks) w.rate = w.cost ? w.value / w.cost - 1 : null;
-  const scale = reach(weeks.map(w => w.rate).filter(r => r !== null)), lines = [];
-  weeks.slice(0, b.allWeeks ? weeks.length : FIRST).forEach((w, i) => {
-    if (i && w.week.slice(0, 4) !== weeks[i - 1].week.slice(0, 4)) lines.push(el("li", { class: "year" }, `${w.week.slice(0, 4)} 年`));
-    lines.push(el("li", {}, row("", [el("span", {}, shortDay(w.week)), voice(" 那週，投入 "), el("b", {}, amount(b, w.cost))],
-      [voice(" 報酬率 "), soft(percent(w.rate)), voice(" 那時值 "), el("b", {}, amount(b, w.value))], bar(w.rate === null ? 0 : w.rate / scale, "3.3rem"))));             // the date stays free
+function walletPart(b) {
+  const box = el("section", { class: "list", "aria-labelledby": "wallet" }, el("header", {}, el("h2", { id: "wallet" }, "錢包和現金"), soft("沒有算進投入和賺賠")));
+  const rows = b.things.filter(t => t.wallet).sort((x, y) => (y.value ?? 0) - (x.value ?? 0)), cash = b.snap.cash;
+  b.snap.chain.forEach((c, i) => {
+    const gone = (b.wallet[i]?.moves || []).filter(m => m.gone).map(m => `${m.name} ${quantity(m.diff)}`);
+    if (gone.length) box.append(el("p", { class: "warn", role: "alert" }, `${c.label} 錢包少了 ${gone.join("、")}。是你自己轉出的，就不用處理；不是的話，馬上打開錢包檢查。`));
   });
-  return el("section", { "aria-labelledby": "weeks" }, heads("weeks", "每週", "投入", "那時值"), el("ul", { class: "weeks" }, ...lines),
-    weeks.length > FIRST && !b.allWeeks ? key("weeks", {}, `更早的 ${weeks.length - FIRST} 週`) : null);
+  box.append(...rows.map(t => coinRow(b, t, 1)));
+  if (cash) box.append(el("div", { class: "sum" }, el("span", {}, "OKX 的 USDT"), el("span", { class: "right" }, num(usd(Number(cash.usdt))), el("small", { class: "n" }, nt(b, Number(cash.usdt))))));
+  box.append(el("div", { class: "sum" }, el("strong", {}, "全部加起來"), el("span", { class: "right" }, num(usd(b.everything)), el("small", { class: "n" }, nt(b, b.everything)))));
+  return rows.length || cash ? box : null;
 }
 
-function cashPart(b) {
-  const reserve = Number(b.snap.reserve), cash = b.snap.cash, m = b.snap.month;
-  return el("section", { "aria-labelledby": "cash" }, el("h2", { id: "cash" }, "OKX 現金", cash ? el("span", {}, amount(b, Number(cash.usdt))) : ""),
-    cash ? facts([["其中現金池", amount(b, reserve)], ["其餘", amount(b, Number(cash.usdt) - reserve)]]) : el("p", { class: "soft" }, `還沒有讀到 OKX 的餘額。現金池帳面 ${money(reserve)} USDT。`),
-    m ? el("p", { class: "soft" }, `這個月轉進 ${amount(b, Number(m.usdt))}，還剩 ${amount(b, Number(m.left))}，分 ${m.weeks} 週投入。`) : null);
+/** The purchases of the coin on the screen, the newest first, each against the price of now. */
+function buysPart(b) {
+  const t = b.things.find(x => x.id === b.view), list = t?.coin ? purchases(t.coin).reverse() : [];
+  if (!list.length) return null;
+  const shown = list.slice(0, b.more ? list.length : 5);
+  return el("section", { class: "list" }, el("header", {}, el("h2", {}, `${t.name} 買過 ${list.length} 次`), soft("那時的價格，到現在")), el("ul", { class: "buys" }, ...shown.map(p => el("li", {},
+    el("span", { class: "n soft" }, clock(p.at).slice(0, 5)), el("span", { class: "n" }, `${usdPrice(p.price)}`), el("span", {}, el("span", { class: "n soft" }, usd(p.usdt)), " ", num(percent(t.px === null ? null : t.px / p.price - 1), tone(t.px === null ? null : t.px / p.price - 1)))))),
+    list.length > shown.length ? key("more", { class: "soft" }, `其他 ${list.length - shown.length} 次`) : null);
 }
 
-/** The wallet as it is on the chain now; without an answer, as it was at the last sync. */
-function walletPart(b, w, i) {
-  const box = el("section", { class: "apart" }, el("h2", {}, `${w.label} 錢包裡的舊有資產`), el("p", { class: "soft" }, "不追成本，也沒有算進上面的投入和現在值。"));
-  const look = b.wallet[i], made = Date.parse(b.snap.generated_at);
-  if (!w.at) return put(box, {}, [el("p", { class: "soft" }, "還沒有讀過這個錢包的餘額。")]);
-  const items = look?.moves ? look.moves.map(m => ({ ...w.items.find(i => i.name === m.name), ...m })) : w.items, lines = [];
-  let sum = 0, priced = 0;
-  const old = [];
-  for (const it of items) {
-    const now = b.live[it.pair] || b.others[it.name], px = now ? now.price : it.price ? Number(it.price) : null, value = px === null ? null : Number(it.qty) * px;
-    if (value !== null) { sum += value; priced++; }
-    if (value !== null && !now) old.push(it.name);
-    lines.push(el("li", {}, el("strong", {}, it.name), el("span", {}, quantity(it.qty)), el("span", {}, value === null ? "沒有價格" : `約 ${amount(b, value)}`),
-      (it.more || it.less) && !it.noise ? el("p", { class: "soft" }, `比上次同步${it.more ? "多" : "少"}了 ${quantity(it.diff)}`) : null));
-  }
-  if (priced > 1) lines.push(el("li", {}, el("strong", {}, "合計"), el("span", {}, `約 ${amount(b, sum)}`)));
-  const seen = look?.moves ? `${moment(look.at, b.now)} 在鏈上查的數量${look.moves.some(m => (m.more || m.less) && !m.noise) ? "" : "，和上次同步一樣"}。` : `${clock(Date.parse(w.at))} 同步的數量${look ? "，現在讀不到鏈上的" : ""}。`;
-  return put(box, {}, [el("ul", {}, ...lines), el("p", { class: "soft" }, seen + (old.length ? `${old.join("、")} 用資料產生時的價格（${clock(made)}）。` : ""))]);
-}
-
-/** Where the numbers come from, and the exact times that stand nowhere above. */
-function sourcePart(b) {
-  const link = (href, text) => el("a", { href, rel: "noreferrer" }, text), synced = b.snap.last_full_sync && Date.parse(b.snap.last_full_sync), others = Object.entries(b.others);
-  const p = el("p", { class: "soft source" }, `${synced ? `持有量是 ${clock(synced)} 和 OKX 同步的，` : ""}檔案 ${clock(Date.parse(b.snap.generated_at))} 產生。`);
-  if (b.twd) p.append("匯率：", b.rate.from === "ER" ? link("https://www.exchangerate-api.com", "Rates By Exchange Rate API") : b.rate.from, "。");
-  for (const [name, q] of others) p.append(`${name} 的價格：`, q.from === "GeckoTerminal" ? link("https://www.geckoterminal.com", "GeckoTerminal") : q.from, `，${moment(q.at, b.now)}。`);
-  return p;
+function footPart(b) {
+  const link = (href, text) => el("a", { href, rel: "noreferrer" }, text), synced = b.snap.last_full_sync && Date.parse(b.snap.last_full_sync), old = staleness(b.snap, b.now), silent = b.v.rows.filter(r => r.pair && !r.live).map(r => r.name);
+  const p = el("p", {}, "1 USDT 當成 1 美元。");
+  if (b.rate) p.append(`匯率 ${F2.format(b.rate.value)}，`, b.rate.from === "ER" ? link("https://www.exchangerate-api.com", "Rates By Exchange Rate API") : b.rate.from, "。過去的台幣也用現在的匯率換算。");
+  for (const [name, q] of Object.entries(b.others)) p.append(`${name} 的現價來自 `, q.from === "GeckoTerminal" ? link("https://www.geckoterminal.com", "GeckoTerminal") : q.from, "。");
+  return el("footer", { class: "foot" }, old && el("p", { class: "warn" }, `${old[0]}。${old[1]}`), silent.length && !b.reading ? el("p", {}, `${silent.join("、")} 讀不到現價，用的是上次的價格。`) : null,
+    el("p", {}, synced ? `持有量是 ${clock(synced)} 和 OKX 同步的，價格每 5 秒更新。` : "還沒有完整同步過。"), p,
+    key("colour", {}, b.red ? "改成綠漲紅跌" : "改成紅漲綠跌"), key("lock", {}, b.kept ? "登出這台裝置" : "鎖上"));
 }
 
 /** Draws what is known now into the open board. */
 function paint(b) {
   b.now = Date.now();
-  const v = valuation(b.snap, b.live), rates = [...v.rows.map(r => r.rate), v.rate].filter(r => r !== null), scale = reach(rates);
-  for (const r of v.rows) r.since = r.live && r.price !== null ? (r.px - Number(r.price)) * Number(r.qty) : null;       // because of prices only
-  const page = (cls, ...parts) => el("div", { class: `account ${cls}`, hidden: !parts.some(Boolean) }, ...parts.map(p => p || el("section", { hidden: true })));
-  if (b.days) b.curve = curve(b.snap.timeline, b.days, b.hours, Object.keys(b.hours).length ? Math.floor(b.now / DAY) * DAY - 7 * DAY : Infinity, b.now,
-    Object.fromEntries(v.rows.filter(r => r.pair && r.px).map(r => [r.pair, r.px])));
-  const fresh = el("div", {}, sayPart(b), page("now", sumPart(b, v, scale), weekPart(b)), page("all", coinsPart(b, v, scale), curvePart(b), weeksPart(b)),
-    el("div", { class: "rest" }, cashPart(b), ...b.snap.wallets.map((w, i) => walletPart(b, w, i)), sourcePart(b)));
+  b.v = valuation(b.snap, b.live);
+  b.things = things(b);
+  if (b.view && !b.things.some(t => t.id === b.view)) b.view = "";
+  b.everything = (b.v.value ?? 0) + b.things.filter(t => t.wallet).reduce((a, t) => a + (t.value ?? 0), 0) + Number(b.snap.cash?.usdt ?? 0);
+  const some = p => p || el("section", { hidden: true }), fresh = el("div", {}, screenPart(b), el("div", { class: "rest" }, some(buysPart(b)), listPart(b), some(walletPart(b)), footPart(b)));
   const board = $("board"), old = [...board.children];
   if (!old.length) board.append(...fresh.childNodes);
   else [...fresh.children].forEach((n, i) => morph(old[i], n));
@@ -697,15 +641,15 @@ const okx = (path, read) => ask(HOSTS.map(h => `${h}/api/v5/market/${path}`), re
 async function ticker(pair, known) {
   if (!PAIR.test(pair)) return null;
   const t = await okx(`ticker?instId=${pair}`, a => {
-    const t = a.data[0], px = Number(t.last), at = Number(t.ts);
-    return t.instId === pair && priceOk(px, null) && timeOk(at, Date.now()) ? { price: px, at } : null;
+    const t = a.data[0], px = Number(t.last), at = Number(t.ts), open = Number(t.open24h);
+    return t.instId === pair && priceOk(px, null) && timeOk(at, Date.now()) ? { price: px, at, open: priceOk(open, px) ? open : null } : null;
   });
   if (!t || priceOk(t.price, known)) return t;
   const hour = await okx(`history-candles?instId=${pair}&bar=1H&limit=2`, a => a.data.map(c => Number(c[4])).find(x => priceOk(x, null)) ?? null);
   return hour && Math.abs(t.price / hour - 1) < 0.5 ? t : { odd: true };
 }
 
-/** OKX allows 20 of these in two seconds: they leave one after the other, 110 ms apart. */
+/** Finished bars as [[end, close], ...], oldest first. OKX allows 20 of these in two seconds: they leave one after the other, 110 ms apart. */
 let turn = 0;
 async function candles(pair, bar, count, step) {
   const got = [];
@@ -715,13 +659,18 @@ async function candles(pair, bar, count, step) {
     await pause(wait);
     const rows = await okx(`history-candles?instId=${pair}&bar=${bar}&limit=${Math.min(300, count - got.length)}${after && `&after=${after}`}`,
       a => rowsOk(a.data, step, Date.now()) ? a.data : null);
-    if (!rows) return got.length ? got : null;
+    if (!rows) break;
     got.push(...rows);
     if (rows.length < 300) break;
     after = rows.at(-1)[0];
   }
-  return got.length ? got.filter(c => c[8] === "1").map(c => [Number(c[0]), Number(c[4])]).reverse() : null;            // finished ones only, oldest first
+  return got.length ? got.filter(c => c[8] === "1").map(c => [Number(c[0]) + step, Number(c[4])]).reverse() : null;
 }
+/** The same from Kraken, for a coin that OKX does not have. In US dollars, taken as USDT like everywhere in this project. The last row is not finished. */
+const kraken = (name, minutes) => /^[A-Z0-9]{3,20}$/.test(name) ? ask([`https://api.kraken.com/0/public/OHLC?pair=${name}&interval=${minutes}`], a => {
+  const rows = a.result[name].map(r => [r[0] * 1000, 0, 0, 0, r[4]]);
+  return rowsOk(rows, 6e4, Date.now()) && rows.length > 1 ? rows.slice(0, -1).map(r => [r[0] + minutes * 6e4, Number(r[4])]) : null;
+}) : null;
 
 const usualRate = b => b.snap.fx ? Number(b.snap.fx.rate) : null;
 const rate = async b => await ask(["https://api.coinbase.com/v2/exchange-rates?currency=USDT"], a => {
@@ -747,21 +696,41 @@ async function wallet(chain, items) {
   return { at: Date.now(), moves: now && moved(chain, items, now) };
 }
 
-/* ---------------------------------------------------------------- open, lock */
-const AWAY = 5 * 60 * 1000;
-let file = null, session = 0, awaySince = Infinity, awayTimer = 0;
+/* ---------------------------------------------------------------- open, stay, lock */
+const AWAY = 5 * 60 * 1000, BEAT = 5000;
+let file = null, session = 0, awaySince = Infinity, awayTimer = 0, board = null;
 class Tell extends Error {}
 
 async function readFile() {
   let r;
   try { r = await fetch(document.querySelector("meta[name=data]").content, { cache: "no-store", credentials: "omit" }); }
-  catch { throw new Tell("讀不到資料檔。請確認手機有網路，再按一次解鎖。"); }
+  catch { throw new Tell("讀不到資料檔。請確認有網路，再按一次打開。"); }
   if (r.status === 404) throw new Tell("網站上還沒有資料檔。Mac 第一次上傳之後，這裡才打得開。");
   if (!r.ok) throw new Tell(`網站暫時讀不到資料檔（${r.status}），請稍後再試。`);
   const f = await r.json().catch(() => null), problem = fileProblem(f);
   if (problem) throw new Tell(problem);
   return f;
 }
+
+/** The browser keeps the key for this address only, and never shows it to anybody. Any trouble with that means: the password is typed again. */
+const drawer = act => new Promise(done => {
+  try {
+    const r = indexedDB.open("board", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("keys");
+    r.onerror = r.onblocked = () => done(null);
+    r.onsuccess = () => {
+      try {
+        const t = r.result.transaction("keys", "readwrite"), q = act(t.objectStore("keys"));
+        t.oncomplete = () => { r.result.close(); done(q.result ?? null); };
+        t.onerror = t.onabort = () => { r.result.close(); done(null); };
+      } catch { r.result.close(); done(null); }
+    };
+  } catch { done(null); }
+});
+const recall = () => drawer(s => s.get("key")), keep = secret => drawer(s => s.put(secret, "key")), forget = () => drawer(s => s.delete("key"));
+/** What he likes to see: words that say nothing about him. */
+const LIKES = "likes", liked = () => { try { return JSON.parse(localStorage.getItem(LIKES)) ?? {}; } catch { return {}; } };
+const like = what => { try { localStorage.setItem(LIKES, JSON.stringify({ ...liked(), ...what })); } catch { /* then he chooses again next time */ } };
 
 /** Before the password only the public time is shown. It is checked together with the content when the file is opened. */
 async function lookOutside() {
@@ -776,7 +745,7 @@ async function lookOutside() {
 
 function busy(on) {
   $("open").disabled = on;
-  $("open").textContent = on ? "解密中" : "解鎖";
+  $("open").textContent = on ? "解密中" : "打開";
 }
 
 async function unlock() {
@@ -786,11 +755,12 @@ async function unlock() {
   if (/[^\x20-\x7e]/.test(password)) { $("problem").textContent = "密碼裡有中文或全形字。請切換成英文鍵盤，再輸入一次。"; $("pw").focus(); return; }
   busy(true);
   $("status").textContent = "解密中";
-  let snap, trouble = "";
+  let snap = null, secret = null, trouble = "";
   try {
     if (!globalThis.crypto?.subtle) throw new Tell("這個瀏覽器在這裡不能解密。請用 https 開頭的網址，或更新 iOS。");
     file = await readFile().catch(e => { if (file) return file; throw e; });       // offline: the copy already on the page will do
-    snap = await decryptSnapshot(file, password);
+    for (const p of readings(password)) if (!snap) { secret = await secretOf(p); snap = await openWith(file, secret).catch(() => null); }
+    if (!snap) throw new Error();
   } catch (e) {
     trouble = e instanceof Tell ? e.message : "打不開：密碼不對，或資料檔被改過。";
   }
@@ -798,179 +768,203 @@ async function unlock() {
   busy(false);
   $("status").textContent = "";
   if (snap) {
-    $("pw").value = "";
-    try { return show(snap); }
-    catch (e) {                                              // the password was right: do not send anybody looking for a typo
-      lock();
-      trouble = `密碼正確，但頁面顯示時出錯，需要修程式（${e.name}: ${e.message}）。`;
-    }
+    const stay = $("stay").checked;
+    if (stay) await keep(secret); else await forget();
+    if (mine === session) show(snap, stay);
+    return;
   }
   $("problem").textContent = trouble;
+  $("pw").focus();
   $("pw").select();
 }
 
-let board = null;                                                       // what is known while the board is open, nothing otherwise
-const UNIT = "unit";                                                    // the only thing this page ever stores: "TWD" or nothing
-const liked = () => { try { return localStorage.getItem(UNIT); } catch { return null; } };
-function like(twd) { try { if (twd) localStorage.setItem(UNIT, "TWD"); else localStorage.removeItem(UNIT); } catch { /* then it is asked for again next time */ } }
-
-function show(snap) {
-  snap = { timeline: [], chain: [], trend: null, fx: null, ...snap };                    // a file from before these were added opens as well
-  const pairs = [...new Set([...snap.positions, ...snap.wallets.flatMap(w => w.items)].map(p => p.pair).filter(Boolean))];
-  const usual = snap.fx && { value: Number(snap.fx.rate), at: Date.parse(snap.fx.day), from: "這週決策時的 MAX", when: `${shortDay(snap.fx.day)} 的` };
-  const b = { snap, pairs, now: Date.now(), live: {}, others: {}, wallet: [], days: null, hours: {}, curve: null, rate: usual, twd: false, want: liked() === "TWD", noRate: false, odd: [],
-    reading: pairs.length > 0, failed: false, range: 92, chosen: null, allWeeks: false, asked: { rest: 0 }, busy: false, width: 340, em: 17 };
+/** A device that he told to remember opens by itself. A password that was changed on the Mac is asked for again. */
+async function comeBack() {
+  const mine = ++session, secret = await recall();
+  if (!secret || mine !== session) { if (mine === session) knock(); return; }
   $("gate").hidden = true;
-  $("board").hidden = $("lock").hidden = false;
-  document.body.classList.add("is-open");
-  paint(b);
-  board = b;
-  measure();
-  $("demo").hidden = !snap.demo;
-  scrollTo(0, 0);
-  $("board").focus({ preventScroll: true });
-  $("status").textContent = "已解鎖";
-  b.watch = new ResizeObserver(() => requestAnimationFrame(() => { if (board === b && measure()) paint(b); }));
-  b.watch.observe($("board"));
-  refresh(b, false);
-  past(b);
+  try { file = await readFile(); }
+  catch (e) { if (mine === session) knock(e instanceof Tell ? e.message.replace("再按一次打開", "再打開一次") : ""); return; }
+  const snap = await openWith(file, secret).catch(() => null);
+  if (mine !== session) return;
+  if (snap) return show(snap, true);
+  await forget();
+  knock("看板的密碼換過了，請輸入新的。");
 }
-/** The curve is drawn as wide as there is room. true when that changed. */
-function measure() {
-  const b = board, box = document.querySelector("#board .curve"), em = parseFloat(getComputedStyle(document.documentElement).fontSize), width = box?.clientWidth || b.width;
-  const other = width !== b.width || em !== b.em;
-  Object.assign(b, { width, em });
-  return other;
+/** The door, with an empty field. */
+function knock(why = "") {
+  $("gate").hidden = false;
+  $("problem").textContent = why;
+  lookOutside();
 }
 
-/** The last price that says something about today's: yesterday's close, or the one in the file when that is not older than two weeks. */
-function knownPrice(b, pair) {
-  const close = b.days?.[pair] && closeOn(b.days[pair], dayOf(b.now)), p = [...b.snap.positions, ...b.snap.wallets.flatMap(w => w.items)].find(p => p.pair === pair);
-  return close || (p?.price && b.now - Date.parse(b.snap.generated_at) < 14 * DAY ? Number(p.price) : null);
-}
-/** Prices every time; rate, wallet and the coins OKX does not have at most every ten minutes, or when he asks for it. */
-async function refresh(b, asked) {
-  if (b.busy) return;
-  b.busy = true;
-  b.now = Date.now();
-  const still = () => board === b, rest = asked ? b.now - b.asked.rest > 20000 : b.now - b.asked.rest > 600000, jobs = [];
-  jobs.push(Promise.all(b.pairs.map(p => ticker(p, knownPrice(b, p)))).then(got => {
-    if (!still()) return;
-    const fresh = b.pairs.map((p, i) => [p, got[i]]).filter(([, t]) => t?.price);
-    b.reading = false;
-    b.failed = b.pairs.length > 0 && !got.some(Boolean);
-    b.odd = b.pairs.filter((p, i) => got[i]?.odd);
-    b.live = { ...b.live, ...Object.fromEntries(fresh) };              // what could not be read again keeps its last price and time
-    paint(b);
-    if (asked) $("status").textContent = b.failed ? "讀不到 OKX 現價" : "已更新成 OKX 現價";
-  }));
-  if (rest) {
-    b.asked.rest = b.now;
-    jobs.push(rate(b).then(r => {
-      if (!still()) return;
-      if (r) b.rate = { ...r, when: moment(r.at, Date.now()) };
-      if (b.want && b.rate) b.twd = true;
-      b.noRate = b.want && !b.rate;
-      paint(b);
-    }));
-    b.snap.chain.forEach((c, i) => {
-      if (!b.snap.wallets[i]?.at) return;
-      jobs.push(wallet(c, b.snap.wallets[i].items).then(w => {
-        if (!still()) return;
-        b.wallet[i] = w.moves || !b.wallet[i]?.moves ? w : b.wallet[i];                       // an older look at the chain is better than none
-        paint(b);
-      }));
-      for (const u of c.units.filter(u => u.gecko)) jobs.push(other(u, Number(b.snap.wallets[i].items.find(x => x.name === u.name)?.price) || null).then(p => {
-        if (still() && p) { b.others[u.name] = p; paint(b); }
-      }));
-    });
-  }
-  await Promise.allSettled(jobs);
-  b.busy = false;
-  if (still() && b.days && b.curve?.missing.length && b.now - b.asked.past > 600000) past(b);        // a coin was missing in the curve: once more
-}
-/** Closing prices for the curve and the average, once per unlocking when all of them arrive. */
-async function past(b) {
-  const coins = b.snap.timeline.filter(c => c.pair), start = c => Math.ceil((b.now - Date.parse(c.points[0][0])) / DAY) + CARRY, days = {}, hours = {}, t = b.snap.trend;
-  const wanted = coins.map(c => [c.pair, Math.max(start(c), c.pair === t?.pair ? 7 * t.weeks + 14 : 0)]);
-  if (t && b.snap.week && !coins.some(c => c.pair === t.pair)) wanted.push([t.pair, 7 * t.weeks + 14]);
-  await Promise.all([...wanted.map(async ([pair, n]) => { const c = await candles(pair, "1Dutc", Math.min(n, 1500), DAY); if (c) days[pair] = Object.fromEntries(c.map(([at, px]) => [dayOf(at), px])); }),
-    ...coins.filter(c => Number(c.points.at(-1)[1]) > 0).map(async c => { const h = await candles(c.pair, "1H", 170, 36e5); if (h) hours[c.pair] = h.map(([at, px]) => [at + 36e5, px]); })]);
-  if (board !== b) return;
-  Object.assign(b, { days, hours, asked: { ...b.asked, past: Date.now() } });
+function show(snap, kept) {
+  const mine = ++session, likes = liked(), b = board = { snap, kept, live: {}, others: {}, wallet: [], rate: null, bars: {}, tried: {}, heard: [], flash: {}, reading: true, view: "", chosen: null, more: false, points: [],
+    range: RANGES[likes.range] ? likes.range : 1, red: likes.red === true, now: Date.now(), mine };
+  if (snap.fx) b.rate = { value: Number(snap.fx.rate), at: Date.parse(snap.fx.day), from: "上次買進時" };
+  $("pw").value = "";
+  peek(false);
+  $("gate").hidden = true;                                                          // the browser offers to save a password when its form goes away
+  $("board").hidden = false;
+  $("page").classList.add("wide");
+  document.documentElement.dataset.red = b.red ? "up" : "";
+  if (history.state?.coin) history.replaceState(null, "");
+  measure(b);
   paint(b);
-  if (measure()) paint(b);
+  $("board").focus({ preventScroll: true });
+  b.watch = new ResizeObserver(() => { if (board === b && measure(b)) paint(b); });
+  b.watch.observe($("board"));
+  outside(b);
 }
+/** The curve is drawn in real pixels: text and lines keep their size on every screen. */
+function measure(b) {
+  const was = [b.width, b.em, b.wide].join(), em = parseFloat(getComputedStyle($("board")).fontSize), wide = matchMedia("(min-width: 62rem)").matches, box = $("board").querySelector(".plot")?.getBoundingClientRect().width;
+  b.width = Math.round(box || Math.min(innerWidth, 34 * em));
+  b.em = em;
+  b.wide = wide;
+  return was !== [b.width, b.em, b.wide].join();
+}
+
+const still = b => board === b && session === b.mine;
+/** Everything at once; whoever answers first is drawn first. */
+async function outside(b) {
+  await beat(b);
+  if (!still(b)) return;
+  measure(b); paint(b);
+  slow(b);
+  await load(b, b.range);
+  await load(b, 2);
+  for (const r of [1, 3, 5, 0, 4]) await load(b, r);
+}
+/** Prices of now. */
+let beating = false;
+async function beat(b) {
+  if (beating) return;
+  beating = true;
+  try {
+    const pairs = [...new Set([...b.snap.positions, ...b.snap.wallets.flatMap(w => w.items)].map(p => p.pair).filter(Boolean))], first = Object.fromEntries(b.snap.positions.map(p => [p.pair, p.price && Number(p.price)]));
+    const got = await Promise.all(pairs.map(async p => [p, await ticker(p, b.live[p]?.price ?? first[p] ?? null)]));
+    if (!still(b)) return;
+    const px = {};
+    for (const [p, t] of got) {
+      if (!t?.price) continue;
+      const was = b.live[p]?.price;
+      if (was && was !== t.price) b.flash[p] = { n: (b.flash[p]?.n ?? 0) + 1, up: t.price > was };
+      b.live[p] = t;
+      px[p] = t.price;
+    }
+    for (const [name, q] of Object.entries(b.others)) { const u = b.snap.chain.flatMap(c => c.units).find(x => x.name === name); if (u?.kraken) px[`kraken:${u.kraken}`] = q.price; }
+    if (Object.keys(px).length) b.heard = [...b.heard, { at: Date.now(), px }].slice(-1500);
+    b.reading = false;
+    if (b.chosen === null) paint(b);
+  } finally { beating = false; }
+}
+/** What changes slowly: the rate, the wallet, coins that OKX does not have. */
+async function slow(b) {
+  b.slowAt = Date.now();
+  const draw_ = () => { if (still(b) && b.chosen === null) paint(b); };
+  rate(b).then(x => { if (x && still(b)) { b.rate = x; draw_(); } });
+  b.snap.chain.forEach((c, i) => {
+    const items = b.snap.wallets[i]?.items ?? [];
+    wallet(c, items).then(w => { if (still(b)) { b.wallet[i] = w; draw_(); } });
+    for (const u of c.units) if (u.gecko && items.some(x => x.name === u.name))
+      other(u, Number(items.find(x => x.name === u.name).price) || null).then(q => { if (q && still(b)) { b.others[u.name] = q; draw_(); } });
+  });
+}
+/** The past, one range at a time, all coins of it together. */
+async function load(b, range) {
+  if (!still(b) || b.tried[range]) return;
+  b.tried[range] = Date.now();
+  const [, span, bar, step, minutes] = RANGES[range], begin = Math.min(...b.snap.timeline.map(c => Date.parse(c.points[0][0])), b.now), count = span === Infinity ? Math.min(3000, Math.ceil((b.now - begin) / DAY) + 3) : Math.ceil(span / step) + 1;
+  const keys = [...new Set(b.things.map(t => t.key).filter(Boolean))], got = await Promise.all(keys.map(async k => [k, k.startsWith("kraken:") ? await kraken(k.slice(7), minutes) : await candles(k, bar, count, step)]));
+  if (!still(b)) return;
+  b.bars[range] = Object.fromEntries(got.filter(([, s]) => s));
+  if (got.some(([, s]) => !s)) setTimeout(() => { if (still(b)) { b.tried[range] = 0; load(b, range); } }, 6e4);             // somebody was silent: once more in a minute
+  if (b.chosen === null) paint(b);
+}
+setInterval(() => {
+  const b = board;
+  if (!b || document.hidden) return;
+  beat(b);
+  if (Date.now() - b.slowAt > 6e5) slow(b);
+}, BEAT);
 
 /* ---------- everything he can touch, in one place: the parts of the board are redrawn, the board itself stays */
-function choose(b, i) { b.chosen = i; paint(b); }
+function look(b, id) {
+  b.view = id; b.chosen = null; b.more = false;
+  paint(b);
+  if (!b.wide) scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
 $("board").addEventListener("click", e => {
-  const b = board, [act, what] = e.target.closest("[data-do]")?.dataset.do.split(" ") ?? [];
-  if (!b || !act) return;
-  if (act === "refresh") return refresh(b, true);
-  if (act === "unit") { b.want = !b.twd; b.twd = b.want && Boolean(b.rate); b.noRate = b.want && !b.rate; like(b.twd); }
-  if (act === "range") { b.range = Number(what); b.chosen = null; }
-  if (act === "weeks") b.allWeeks = true;
+  const b = board, what = e.target.closest("[data-do]")?.dataset.do;
+  if (!b || !what) return;
+  const cut = what.indexOf(" "), act = cut < 0 ? what : what.slice(0, cut), of = cut < 0 ? "" : what.slice(cut + 1);
+  if (act === "lock") return lock("", true);
+  if (act === "show") {
+    if (!of && history.state?.coin) return history.back();
+    if (of === b.view) return;
+    history[history.state?.coin ? "replaceState" : "pushState"]({ coin: of }, "");
+    return look(b, of);
+  }
+  if (act === "range") { b.range = Number(of); b.chosen = null; like({ range: b.range }); load(b, b.range); }
+  if (act === "colour") { b.red = !b.red; like({ red: b.red }); document.documentElement.dataset.red = b.red ? "up" : ""; }
+  if (act === "more") b.more = true;
   paint(b);
 });
+addEventListener("popstate", () => { if (board) look(board, history.state?.coin ?? ""); });
+function choose(b, i) { if (i !== b.chosen) { b.chosen = i; paint(b); } }
 $("board").addEventListener("input", e => { if (board && e.target.type === "range") choose(board, Number(e.target.value)); });
 $("board").addEventListener("focusout", e => { if (board && e.target.type === "range") choose(board, null); });
 for (const type of ["pointerdown", "pointermove"]) $("board").addEventListener(type, e => {
-  const plot = e.target.closest(".plot"), b = board;
-  if (!b || !plot || (type === "pointermove" && e.pointerType === "touch" && !e.buttons)) return;
-  const share = (e.clientX - plot.getBoundingClientRect().left) / b.width, from = b.points[0].at, at = from + share * (b.points.at(-1).at - from);
-  const near = b.points.reduce((best, p, i) => Math.abs(p.at - at) < Math.abs(b.points[best].at - at) ? i : best, 0);
-  if (near !== (b.chosen ?? b.points.length - 1)) choose(b, near);
+  const box = e.target.closest?.(".plot svg"), b = board;
+  if (!b || !box || b.points.length < 2 || (type === "pointermove" && e.pointerType === "touch" && !e.buttons)) return;
+  const share = (e.clientX - box.getBoundingClientRect().left) / (b.width - 14), from = b.points[0].at, at = from + share * (b.points.at(-1).at - from);
+  choose(b, b.points.reduce((best, p, i) => Math.abs(p.at - at) < Math.abs(b.points[best].at - at) ? i : best, 0));
 });
-for (const type of ["pointerup", "pointerout", "pointercancel"]) $("board").addEventListener(type, e => { if (board && board.chosen !== null && e.target.closest(".plot") && !e.relatedTarget?.closest?.(".plot")) choose(board, null); });
-/** Pulling the page down at its top asks for new prices, as in every app. */
-let pulled = null;
-addEventListener("touchstart", e => { pulled = board && scrollY <= 0 && e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
-addEventListener("touchend", e => { if (board && pulled !== null && e.changedTouches[0].clientY - pulled > 110 && scrollY <= 0) refresh(board, true); pulled = null; }, { passive: true });
-setInterval(() => { if (board && !document.hidden) refresh(board, false); }, 60000);
+for (const type of ["pointerup", "pointerout", "pointercancel"]) $("board").addEventListener(type, e => { if (board && board.chosen !== null && e.target.closest?.(".plot") && !e.relatedTarget?.closest?.(".plot")) choose(board, null); });
 
-/** Nothing decrypted stays behind: the board is emptied and running work is told to forget its result. */
-function lock(why = "") {
+/** Nothing decrypted stays behind: the board is emptied and running work is told to forget its result. for_good: this device forgets the key too. */
+async function lock(why = "", for_good = false) {
   const wasOpen = !$("board").hidden;
   session++;
   board?.watch?.disconnect();
   board = null;
   $("board").replaceChildren();
-  $("board").hidden = $("lock").hidden = $("demo").hidden = true;
-  $("gate").hidden = false;
-  document.body.classList.remove("is-open");
+  $("board").hidden = true;
+  $("page").classList.remove("wide");
   $("pw").value = "";
   peek(false);
   busy(false);
-  if (!wasOpen) return;
-  $("problem").textContent = why;
-  $("status").textContent = why ? "" : "已鎖定";
+  if (for_good) await forget();
+  if (!wasOpen || board) return;
   scrollTo(0, 0);
-  lookOutside();
+  knock(why);
 }
 
 function peek(on) {
   $("pw").type = on ? "text" : "password";
   $("peek").setAttribute("aria-pressed", String(on));
-  $("peek").textContent = on ? "隱藏密碼" : "顯示密碼";
+  $("peek").textContent = on ? "隱藏" : "顯示";
 }
 
-$("gate").hidden = false;
-if (self !== top) return $("gate").replaceChildren(el("p", {}, "為了安全，這個頁面不能放在別的網頁裡面打開。"));
-lookOutside();
+if (self !== top) { $("gate").hidden = false; return $("gate").replaceChildren(el("p", {}, "為了安全，這個頁面不能放在別的網頁裡面打開。")); }
+comeBack();
 $("gate").addEventListener("submit", e => { e.preventDefault(); unlock(); });
 $("peek").addEventListener("click", () => peek($("pw").type === "password"));
-$("lock").addEventListener("click", () => lock());
 addEventListener("pagehide", () => lock());
+addEventListener("pageshow", e => { if (e.persisted && !board) comeBack(); });
 document.addEventListener("visibilitychange", () => {
   clearTimeout(awayTimer);
-  const autoLock = () => lock("離開超過 5 分鐘，已自動鎖定。");
   if (document.hidden) {
     awaySince = Date.now();
-    awayTimer = setTimeout(autoLock, AWAY);
-  } else if ($("board").hidden) lookOutside();
-  else if (Date.now() - awaySince >= AWAY) autoLock();      // iOS stops timers in the background: count again on return
-  else if (Date.now() - board.now > 20000) refresh(board, false);
+    if (board && !board.kept) awayTimer = setTimeout(() => lock("離開超過 5 分鐘，已自動鎖上。"), AWAY);
+    return;
+  }
+  const away = Date.now() - awaySince;
+  if (!board) { if (!$("gate").hidden) lookOutside(); return; }
+  if (away < AWAY) return void beat(board);
+  if (board.kept) { lock(); comeBack(); }                    // a new file may be there, and the curves have a gap
+  else lock("離開超過 5 分鐘，已自動鎖上。");                  // iOS stops timers in the background: count again on return
 });
 })();
 </script>
